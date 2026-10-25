@@ -4,13 +4,14 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "school-lab"
-version = "0.1.0"
-description = "Приём учебных сдач и расширяемые анализаторы"
+version = "0.2.0"
+description = "Приём учебных сдач, расширяемые анализаторы и анализ сходства"
 requires-python = ">=3.12"
-dependencies = ["pydantic>=2.7,<3"]
+dependencies = ["pydantic>=2.7,<3", "scikit-learn>=1.5"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "mypy>=1.10", "ruff>=0.5"]
+mlops = ["mlflow>=3"]
 
 [project.scripts]
 school-lab = "school_lab.cli:main"
@@ -35,3 +36,7 @@ strict = true
 plugins = ["pydantic.mypy"]
 mypy_path = "src"
 files = ["src", "tests", "scripts"]
+
+[[tool.mypy.overrides]]
+module = ["sklearn.*", "mlflow.*"]
+ignore_missing_imports = true

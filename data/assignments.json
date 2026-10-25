@@ -30,5 +30,37 @@
         "pattern": "def main("
       }
     ]
+  },
+  {
+    "assignment_id": "assignment-03",
+    "allowed_template": "def count_words(text: str) -> dict[str, int]:\n",
+    "requirements": [
+      {
+        "requirement_id": "R1",
+        "description": "Определена функция count_words",
+        "pattern": "def count_words("
+      },
+      {
+        "requirement_id": "R2",
+        "description": "Слова приводятся к нижнему регистру",
+        "pattern": ".lower()"
+      }
+    ]
+  },
+  {
+    "assignment_id": "assignment-04",
+    "allowed_template": "def mean_grade(grades: list[int]) -> float | None:\n",
+    "requirements": [
+      {
+        "requirement_id": "R1",
+        "description": "Определена функция mean_grade",
+        "pattern": "def mean_grade("
+      },
+      {
+        "requirement_id": "R2",
+        "description": "Пустой набор оценок даёт None",
+        "pattern": "return None"
+      }
+    ]
   }
 ]

@@ -8,12 +8,16 @@ from collections.abc import Sequence
 from pathlib import Path
 
 from school_lab.app import build_application
-from school_lab.config import load_config
+from school_lab.config import SimilarityConfig, load_config, load_similarity_config
 from school_lab.errors import AnalysisFailure, ConfigError
+from school_lab.features import CodeFeatures
 from school_lab.manifest import build_manifest, write_manifest
+from school_lab.models import Assignment
 from school_lab.parsing import load_assignments
+from school_lab.pipeline import features_from
 from school_lab.repositories import InMemorySubmissionRepository
-from school_lab.services import ImportSummary, SubmissionService, import_source
+from school_lab.services import ImportSummary, RecordError, SubmissionService, import_source
+from school_lab.similarity import SimilarityMethod, SimilarityService, TfidfCosine, TokenJaccard
 from school_lab.sources import JSONLSource
 
 
@@ -79,6 +83,51 @@ def _cmd_analyze(args: argparse.Namespace) -> int:
     return 1 if summary.errors or failures else 0
 
 
+def _features(
+    paths: Sequence[Path],
+    assignments: dict[str, Assignment],
+    config: SimilarityConfig,
+    errors: list[RecordError],
+) -> list[CodeFeatures]:
+    """Признаки из нескольких файлов; у ошибок указывается файл-источник."""
+    result: list[CodeFeatures] = []
+    for path in paths:
+        file_errors: list[RecordError] = []
+        result.extend(features_from(JSONLSource(path), assignments, config, file_errors))
+        errors.extend({**error, "source": str(path)} for error in file_errors)
+    return result
+
+
+def _cmd_similarity(args: argparse.Namespace) -> int:
+    errors: list[RecordError] = []
+    try:
+        config = load_similarity_config(args.config)
+        assignments = {item.assignment_id: item for item in load_assignments(args.assignments)}
+        method: SimilarityMethod = TokenJaccard()
+        if args.method == "tfidf_cosine":
+            if not args.fit:
+                raise ConfigError("Для tfidf_cosine нужен --fit: набор настройки для обучения векторизатора")
+            method = TfidfCosine(_features(args.fit, assignments, config, errors))
+        service = SimilarityService(method, config, assignments)
+        service.add_all(_features(args.paths, assignments, config, errors))
+    except ConfigError as exc:
+        return _fail("config_error", str(exc))
+    except (OSError, UnicodeError) as exc:
+        return _fail("source_unavailable", str(exc))
+    except AnalysisFailure as exc:
+        return _fail(exc.code, exc.message)
+
+    results: list[object] = []
+    failures: list[dict[str, str]] = []
+    for submission_id in args.submission or service.ids():
+        try:
+            results.append(service.top_k(submission_id, args.top_k).model_dump(mode="json"))
+        except AnalysisFailure as exc:
+            failures.append({"submission_id": submission_id, **exc.to_dict()})
+    _print_json({"method": method.method_id, "errors": errors, "results": results, "failures": failures})
+    return 1 if errors or failures else 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="school-lab", description="Приём учебных сдач и анализ")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -95,6 +144,18 @@ def build_parser() -> argparse.ArgumentParser:
     analyze_cmd.add_argument("--analyzer", action="append", help="Имя анализатора (по умолчанию все)")
     analyze_cmd.add_argument("--submission", action="append", help="Анализировать только эти submission_id")
     analyze_cmd.set_defaults(handler=_cmd_analyze)
+
+    similarity_cmd = commands.add_parser("similarity", help="Top-k похожих сдач того же задания")
+    similarity_cmd.add_argument("paths", nargs="+", type=Path)
+    similarity_cmd.add_argument("--assignments", type=Path, required=True, help="JSON-справочник заданий")
+    similarity_cmd.add_argument("--config", type=Path, required=True, help="TOML-конфигурация сходства")
+    similarity_cmd.add_argument(
+        "--method", choices=["token_jaccard", "tfidf_cosine"], default="token_jaccard"
+    )
+    similarity_cmd.add_argument("--fit", type=Path, action="append", help="JSONL набора настройки для TF-IDF")
+    similarity_cmd.add_argument("--submission", action="append", help="Только эти submission_id")
+    similarity_cmd.add_argument("--top-k", type=int, default=5)
+    similarity_cmd.set_defaults(handler=_cmd_similarity)
     return parser
 
 

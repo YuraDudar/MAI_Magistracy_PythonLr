@@ -62,3 +62,40 @@ def test_analyze_bad_config(capsys: pytest.CaptureFixture[str], tmp_path: Path) 
     bad.write_text('mode = "llm"\nprompt_template_version = "prompt-v999"\n', encoding="utf-8")
     code = main([*ANALYZE, "--config", str(bad)])
     assert code == 2 and json.loads(capsys.readouterr().err)["code"] == "config_error"
+
+
+SIMILARITY = [
+    "similarity",
+    str(DATA_DIR / "lab2" / "eval.jsonl"),
+    "--assignments",
+    str(DATA_DIR / "assignments.json"),
+    "--config",
+    str(CONFIG_DIR / "similarity.toml"),
+]
+
+
+def test_similarity_token(capsys: pytest.CaptureFixture[str]) -> None:
+    code = main([*SIMILARITY, "--submission", "sub-301", "--top-k", "2"])
+    result = json.loads(capsys.readouterr().out)
+    assert code == 0 and result["method"] == "token_jaccard"
+    [top] = result["results"]
+    assert [c["right_id"] for c in top["candidates"]] == ["sub-302", "sub-303"]
+    assert [v["right_id"] for v in top["own_versions"]] == ["sub-305"]
+
+
+def test_similarity_tfidf_requires_fit(capsys: pytest.CaptureFixture[str]) -> None:
+    code = main([*SIMILARITY, "--method", "tfidf_cosine"])
+    assert code == 2 and json.loads(capsys.readouterr().err)["code"] == "config_error"
+
+
+def test_similarity_tfidf_with_fit(capsys: pytest.CaptureFixture[str]) -> None:
+    fit = str(DATA_DIR / "lab2" / "tune.jsonl")
+    code = main([*SIMILARITY, "--method", "tfidf_cosine", "--fit", fit, "--submission", "sub-401"])
+    result = json.loads(capsys.readouterr().out)
+    assert code == 0 and result["results"][0]["candidates"][0]["right_id"] == "sub-402"
+
+
+def test_similarity_unknown_submission(capsys: pytest.CaptureFixture[str]) -> None:
+    code = main([*SIMILARITY, "--submission", "sub-999"])
+    result = json.loads(capsys.readouterr().out)
+    assert code == 1 and result["failures"][0]["code"] == "not_found"

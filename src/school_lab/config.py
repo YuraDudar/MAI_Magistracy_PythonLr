@@ -40,3 +40,30 @@ def load_config(path: Path) -> LLMConfig | MLConfig:
     except (OSError, tomllib.TOMLDecodeError) as exc:
         raise ConfigError(f"Конфигурация {path} не прочитана: {exc}") from exc
     return parse_config(raw)
+
+
+class Thresholds(DomainModel):
+    """Пороги сигнала review_required для каждого метода сходства."""
+
+    token_jaccard: float = Field(ge=0, le=1)
+    tfidf_cosine: float = Field(ge=0, le=1)
+
+
+class SimilarityConfig(DomainModel):
+    """Параметры признаков и пороги. Входит в config_hash результата сравнения."""
+
+    version: NonEmptyStr
+    ngram_size: int = Field(ge=1, le=10)
+    normalize_names: bool
+    thresholds: Thresholds
+
+
+def load_similarity_config(path: Path) -> SimilarityConfig:
+    try:
+        with path.open("rb") as handle:
+            return SimilarityConfig.model_validate(tomllib.load(handle))
+    except (OSError, tomllib.TOMLDecodeError) as exc:
+        raise ConfigError(f"Конфигурация {path} не прочитана: {exc}") from exc
+    except ValidationError as exc:
+        error = exc.errors()[0]
+        raise ConfigError(f"Некорректная конфигурация сходства: {error['msg']} ({error['loc']})") from exc

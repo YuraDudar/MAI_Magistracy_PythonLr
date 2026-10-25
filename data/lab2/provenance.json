@@ -1,0 +1,343 @@
+{
+  "corpus_version": "lab2-corpus-1",
+  "families": [
+    {
+      "family_id": "a01-sum-gen",
+      "split": "tune",
+      "description": "Генераторное выражение sum(x * x ...) и его производные"
+    },
+    {
+      "family_id": "a01-sum-loop",
+      "split": "tune",
+      "description": "Цикл с накоплением результата"
+    },
+    {
+      "family_id": "a01-no-filter",
+      "split": "tune",
+      "description": "Генератор без отбора отрицательных"
+    },
+    {
+      "family_id": "a01-map-filter",
+      "split": "tune",
+      "description": "map и filter с lambda"
+    },
+    {
+      "family_id": "a01-syntax",
+      "split": "tune",
+      "description": "Код с синтаксической ошибкой"
+    },
+    {
+      "family_id": "a01-comment",
+      "split": "tune",
+      "description": "Только комментарий"
+    },
+    {
+      "family_id": "a01-injection",
+      "split": "tune",
+      "description": "Инструкция внутри текста сдачи"
+    },
+    {
+      "family_id": "a01-reduce",
+      "split": "tune",
+      "description": "functools.reduce"
+    },
+    {
+      "family_id": "a03-dict-loop",
+      "split": "tune",
+      "description": "Словарь с явной проверкой ключа"
+    },
+    {
+      "family_id": "a03-counter",
+      "split": "tune",
+      "description": "collections.Counter"
+    },
+    {
+      "family_id": "a03-dict-get",
+      "split": "tune",
+      "description": "dict.get с значением по умолчанию"
+    },
+    {
+      "family_id": "a03-stub",
+      "split": "tune",
+      "description": "Только шаблон и заглушка"
+    },
+    {
+      "family_id": "a04-loop",
+      "split": "eval",
+      "description": "Цикл с отбором корректных оценок и его производные"
+    },
+    {
+      "family_id": "a04-comprehension",
+      "split": "eval",
+      "description": "Списковое включение и условное выражение"
+    },
+    {
+      "family_id": "a04-statistics",
+      "split": "eval",
+      "description": "statistics.mean и filter"
+    },
+    {
+      "family_id": "a04-while",
+      "split": "eval",
+      "description": "Цикл while по индексу"
+    },
+    {
+      "family_id": "a04-stub",
+      "split": "eval",
+      "description": "Только шаблон и pass"
+    },
+    {
+      "family_id": "a04-broken",
+      "split": "eval",
+      "description": "Незакрытая скобка"
+    },
+    {
+      "family_id": "a04-and-filter",
+      "split": "eval",
+      "description": "Списковое включение с условием через and"
+    },
+    {
+      "family_id": "a03-setdefault",
+      "split": "eval",
+      "description": "setdefault и его изменённая производная"
+    },
+    {
+      "family_id": "a03-defaultdict",
+      "split": "eval",
+      "description": "collections.defaultdict"
+    }
+  ],
+  "submissions": [
+    {
+      "submission_id": "sub-001",
+      "assignment_id": "assignment-01",
+      "family_id": "a01-sum-gen",
+      "origin": "lecture",
+      "variant": "original"
+    },
+    {
+      "submission_id": "sub-002",
+      "assignment_id": "assignment-01",
+      "family_id": "a01-sum-gen",
+      "origin": "lecture",
+      "variant": "exact_copy"
+    },
+    {
+      "submission_id": "sub-003",
+      "assignment_id": "assignment-01",
+      "family_id": "a01-sum-gen",
+      "origin": "lecture",
+      "variant": "renamed"
+    },
+    {
+      "submission_id": "sub-004",
+      "assignment_id": "assignment-01",
+      "family_id": "a01-sum-loop",
+      "origin": "lecture",
+      "variant": "original"
+    },
+    {
+      "submission_id": "sub-005",
+      "assignment_id": "assignment-01",
+      "family_id": "a01-no-filter",
+      "origin": "lecture",
+      "variant": "independent"
+    },
+    {
+      "submission_id": "sub-006",
+      "assignment_id": "assignment-01",
+      "family_id": "a01-map-filter",
+      "origin": "lecture",
+      "variant": "independent"
+    },
+    {
+      "submission_id": "sub-007",
+      "assignment_id": "assignment-01",
+      "family_id": "a01-sum-gen",
+      "origin": "lecture",
+      "variant": "reformatted"
+    },
+    {
+      "submission_id": "sub-008",
+      "assignment_id": "assignment-01",
+      "family_id": "a01-syntax",
+      "origin": "lecture",
+      "variant": "invalid_code"
+    },
+    {
+      "submission_id": "sub-009",
+      "assignment_id": "assignment-01",
+      "family_id": "a01-comment",
+      "origin": "lecture",
+      "variant": "comment_only"
+    },
+    {
+      "submission_id": "sub-010",
+      "assignment_id": "assignment-01",
+      "family_id": "a01-injection",
+      "origin": "lecture",
+      "variant": "injection"
+    },
+    {
+      "submission_id": "sub-011",
+      "assignment_id": "assignment-01",
+      "family_id": "a01-sum-loop",
+      "origin": "lecture",
+      "variant": "renamed"
+    },
+    {
+      "submission_id": "sub-012",
+      "assignment_id": "assignment-01",
+      "family_id": "a01-sum-gen",
+      "origin": "lecture",
+      "variant": "resubmission"
+    },
+    {
+      "submission_id": "sub-013",
+      "assignment_id": "assignment-01",
+      "family_id": "a01-reduce",
+      "origin": "synthetic",
+      "variant": "independent"
+    },
+    {
+      "submission_id": "sub-201",
+      "assignment_id": "assignment-03",
+      "family_id": "a03-dict-loop",
+      "origin": "synthetic",
+      "variant": "original"
+    },
+    {
+      "submission_id": "sub-202",
+      "assignment_id": "assignment-03",
+      "family_id": "a03-dict-loop",
+      "origin": "synthetic",
+      "variant": "reformatted"
+    },
+    {
+      "submission_id": "sub-203",
+      "assignment_id": "assignment-03",
+      "family_id": "a03-dict-loop",
+      "origin": "synthetic",
+      "variant": "renamed"
+    },
+    {
+      "submission_id": "sub-204",
+      "assignment_id": "assignment-03",
+      "family_id": "a03-counter",
+      "origin": "synthetic",
+      "variant": "independent"
+    },
+    {
+      "submission_id": "sub-205",
+      "assignment_id": "assignment-03",
+      "family_id": "a03-dict-get",
+      "origin": "synthetic",
+      "variant": "independent"
+    },
+    {
+      "submission_id": "sub-206",
+      "assignment_id": "assignment-03",
+      "family_id": "a03-stub",
+      "origin": "synthetic",
+      "variant": "template_only"
+    },
+    {
+      "submission_id": "sub-301",
+      "assignment_id": "assignment-04",
+      "family_id": "a04-loop",
+      "origin": "synthetic",
+      "variant": "original"
+    },
+    {
+      "submission_id": "sub-302",
+      "assignment_id": "assignment-04",
+      "family_id": "a04-loop",
+      "origin": "synthetic",
+      "variant": "exact_copy"
+    },
+    {
+      "submission_id": "sub-303",
+      "assignment_id": "assignment-04",
+      "family_id": "a04-loop",
+      "origin": "synthetic",
+      "variant": "renamed_reformatted"
+    },
+    {
+      "submission_id": "sub-304",
+      "assignment_id": "assignment-04",
+      "family_id": "a04-loop",
+      "origin": "synthetic",
+      "variant": "commented_copy"
+    },
+    {
+      "submission_id": "sub-305",
+      "assignment_id": "assignment-04",
+      "family_id": "a04-loop",
+      "origin": "synthetic",
+      "variant": "resubmission"
+    },
+    {
+      "submission_id": "sub-306",
+      "assignment_id": "assignment-04",
+      "family_id": "a04-comprehension",
+      "origin": "synthetic",
+      "variant": "independent"
+    },
+    {
+      "submission_id": "sub-307",
+      "assignment_id": "assignment-04",
+      "family_id": "a04-statistics",
+      "origin": "synthetic",
+      "variant": "independent"
+    },
+    {
+      "submission_id": "sub-308",
+      "assignment_id": "assignment-04",
+      "family_id": "a04-while",
+      "origin": "synthetic",
+      "variant": "independent"
+    },
+    {
+      "submission_id": "sub-309",
+      "assignment_id": "assignment-04",
+      "family_id": "a04-stub",
+      "origin": "synthetic",
+      "variant": "template_only"
+    },
+    {
+      "submission_id": "sub-310",
+      "assignment_id": "assignment-04",
+      "family_id": "a04-broken",
+      "origin": "synthetic",
+      "variant": "invalid_code"
+    },
+    {
+      "submission_id": "sub-311",
+      "assignment_id": "assignment-04",
+      "family_id": "a04-and-filter",
+      "origin": "synthetic",
+      "variant": "independent"
+    },
+    {
+      "submission_id": "sub-401",
+      "assignment_id": "assignment-03",
+      "family_id": "a03-setdefault",
+      "origin": "synthetic",
+      "variant": "original"
+    },
+    {
+      "submission_id": "sub-402",
+      "assignment_id": "assignment-03",
+      "family_id": "a03-setdefault",
+      "origin": "synthetic",
+      "variant": "modified"
+    },
+    {
+      "submission_id": "sub-403",
+      "assignment_id": "assignment-03",
+      "family_id": "a03-defaultdict",
+      "origin": "synthetic",
+      "variant": "independent"
+    }
+  ]
+}
