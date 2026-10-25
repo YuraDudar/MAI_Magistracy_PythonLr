@@ -1,9 +1,10 @@
 # Сходство кода: признаки и пороги сигнала ручного разбора.
-version = "similarity-v1"
+version = "similarity-v2"
 ngram_size = 3
 normalize_names = true
 
-# Предварительные пороги этапа A; на этапе Б выбираются на наборе настройки.
+# Пороги выбраны на наборе настройки (максимум F1, см. reports/lab2_experiment.json).
+# В similarity-v1 оба порога были предварительными: 0.5.
 [thresholds]
-token_jaccard = 0.5
-tfidf_cosine = 0.5
+token_jaccard = 0.6218
+tfidf_cosine = 0.732

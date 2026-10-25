@@ -21,6 +21,8 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# Предупреждение SQLAlchemy внутри хранилища MLflow, к коду проекта не относится.
+filterwarnings = ["ignore:The ``noload`` loader strategy:DeprecationWarning"]
 
 [tool.ruff]
 target-version = "py312"

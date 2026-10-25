@@ -6,6 +6,7 @@ from typing import Any
 
 import pytest
 from conftest import LAB2_DIR, lab2_features, make_submission
+from sklearn.metrics.pairwise import cosine_similarity
 
 from school_lab.config import SimilarityConfig
 from school_lab.errors import AnalysisFailure, ConfigError
@@ -149,13 +150,12 @@ def test_score_symmetric_and_bounded(any_service: SimilarityService) -> None:
 def test_threshold_controls_signal_and_hash(
     similarity_config: SimilarityConfig, assignment_map: dict[str, Assignment]
 ) -> None:
-    strict = similarity_config.model_copy(
-        update={"thresholds": similarity_config.thresholds.model_copy(update={"token_jaccard": 0.99})}
-    )
+    def with_threshold(value: float) -> SimilarityConfig:
+        thresholds = similarity_config.thresholds.model_copy(update={"token_jaccard": value})
+        return similarity_config.model_copy(update={"thresholds": thresholds})
+
     features = lab2_features("tune")
-    services = [
-        SimilarityService(TokenJaccard(), config, assignment_map) for config in (similarity_config, strict)
-    ]
+    services = [SimilarityService(TokenJaccard(), with_threshold(t), assignment_map) for t in (0.5, 0.99)]
     for service in services:
         service.add_all(features)
     loose, tight = (service.compare("sub-001", "sub-005") for service in services)
@@ -186,6 +186,22 @@ def test_tfidf_fit_only_on_tune(similarity_config: SimilarityConfig) -> None:
     assert method.vocabulary_size == vocabulary == len(method._vectorizer.vocabulary_)
     assert method.fingerprint == fingerprint
     assert TfidfCosine(tune + evaluation).fingerprint != fingerprint
+
+
+def test_tfidf_score_matches_sklearn_cosine() -> None:
+    """Оптимизированный косинус совпадает с эталонным расчётом sklearn: смысл score не изменился."""
+    tune, evaluation = lab2_features("tune"), lab2_features("eval")
+    method = TfidfCosine(tune)
+    by_id = {f.submission_id: f for f in tune + evaluation}
+    for pair in labeled_pairs():
+        left, right = by_id[pair["left_id"]], by_id[pair["right_id"]]
+        matrix = method._vectorizer.transform([left, right])
+        expected = cosine_similarity(matrix[0], matrix[1])[0, 0]
+        score = method.score(left, right)
+        if matrix[0].nnz and matrix[1].nnz:
+            assert score == pytest.approx(expected, abs=1e-12)
+        else:
+            assert score is None
 
 
 def test_tfidf_unknown_ngrams_are_insufficient(

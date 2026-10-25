@@ -2,7 +2,7 @@
 Score - наблюдение для ручного разбора, а не решение о нарушении."""
 
 from collections.abc import Iterable, Mapping
-from typing import Any, Literal, Protocol
+from typing import Literal, Protocol
 
 from pydantic import Field, model_validator
 from pydantic_core import PydanticCustomError
@@ -67,21 +67,25 @@ class TfidfCosine:
         self.fingerprint = stable_hash(sorted(item.submission_hash for item in documents))
         self.fit_size = len(documents)
         self.vocabulary_size = len(self._vectorizer.vocabulary_)
-        self._cache: dict[str, Any] = {}
+        self._cache: dict[str, dict[int, float]] = {}
 
-    def vector(self, features: CodeFeatures) -> Any:
-        """Нормированная строка TF-IDF; кешируется по хешу сдачи."""
+    def vector(self, features: CodeFeatures) -> dict[int, float]:
+        """Нормированная строка TF-IDF как словарь индекс -> вес; кешируется по хешу сдачи.
+        Для пары коротких векторов словарь быстрее операций scipy.sparse (см. отчёт ЛР 2)."""
         cached = self._cache.get(features.submission_hash)
         if cached is None:
-            cached = self._vectorizer.transform([features])
+            row = self._vectorizer.transform([features])
+            cached = dict(zip(row.indices.tolist(), row.data.tolist(), strict=True))
             self._cache[features.submission_hash] = cached
         return cached
 
     def score(self, left: CodeFeatures, right: CodeFeatures) -> float | None:
-        left_vector, right_vector = self.vector(left), self.vector(right)
-        if left_vector.nnz == 0 or right_vector.nnz == 0:
+        small, large = self.vector(left), self.vector(right)
+        if not small or not large:
             return None
-        return min(1.0, max(0.0, float(left_vector.multiply(right_vector).sum())))
+        if len(small) > len(large):
+            small, large = large, small
+        return min(1.0, max(0.0, sum(weight * large.get(index, 0.0) for index, weight in small.items())))
 
 
 class PairResult(DomainModel):

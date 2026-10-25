@@ -10,3 +10,6 @@ venv/
 .ruff_cache/
 out/
 lrTask/
+mlflow.db
+mlruns/
+mlartifacts/

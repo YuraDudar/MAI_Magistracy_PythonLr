@@ -1,5 +1,5 @@
 {
-  "corpus_version": "lab2-corpus-1",
+  "corpus_version": "lab2-corpus-2",
   "families": [
     {
       "family_id": "a01-sum-gen",
@@ -200,6 +200,13 @@
       "variant": "independent"
     },
     {
+      "submission_id": "sub-014",
+      "assignment_id": "assignment-01",
+      "family_id": "a01-sum-loop",
+      "origin": "synthetic",
+      "variant": "modified"
+    },
+    {
       "submission_id": "sub-201",
       "assignment_id": "assignment-03",
       "family_id": "a03-dict-loop",
@@ -240,6 +247,13 @@
       "family_id": "a03-stub",
       "origin": "synthetic",
       "variant": "template_only"
+    },
+    {
+      "submission_id": "sub-207",
+      "assignment_id": "assignment-03",
+      "family_id": "a03-dict-loop",
+      "origin": "synthetic",
+      "variant": "modified"
     },
     {
       "submission_id": "sub-301",
