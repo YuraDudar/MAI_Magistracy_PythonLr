@@ -1,0 +1,2055 @@
+{
+  "environment": {
+    "python": "3.14.7",
+    "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+    "git_commit": "5f0e52c863ec5a4cbb278151e983bb43916479cd",
+    "scikit-learn": "1.9.1",
+    "pydantic": "2.14.1",
+    "mlflow": "3.17.2"
+  },
+  "corpus_version": "lab2-corpus-2",
+  "config": {
+    "version": "similarity-v2",
+    "hash": "72c21c6055ade9e4a072af3f844ee8c57b3b22b7f7efef695c8e198e6a55238c",
+    "ngram_size": 3,
+    "normalize_names": true
+  },
+  "seed": 2026,
+  "bootstrap_rounds": 1000,
+  "split": {
+    "tune": {
+      "families": [
+        "a01-comment",
+        "a01-injection",
+        "a01-map-filter",
+        "a01-no-filter",
+        "a01-reduce",
+        "a01-sum-gen",
+        "a01-sum-loop",
+        "a01-syntax",
+        "a03-counter",
+        "a03-dict-get",
+        "a03-dict-loop",
+        "a03-stub"
+      ],
+      "submissions": [
+        "sub-001",
+        "sub-002",
+        "sub-003",
+        "sub-004",
+        "sub-005",
+        "sub-006",
+        "sub-007",
+        "sub-008",
+        "sub-009",
+        "sub-010",
+        "sub-011",
+        "sub-012",
+        "sub-013",
+        "sub-014",
+        "sub-201",
+        "sub-202",
+        "sub-203",
+        "sub-204",
+        "sub-205",
+        "sub-206",
+        "sub-207"
+      ],
+      "pairs": 111,
+      "positives": 18,
+      "template_only": 57,
+      "hash": "65059e823024d2847647e48d7930d9db66eb633700eae68b7f86ba7deff86f27"
+    },
+    "eval": {
+      "families": [
+        "a03-defaultdict",
+        "a03-setdefault",
+        "a04-and-filter",
+        "a04-broken",
+        "a04-comprehension",
+        "a04-loop",
+        "a04-statistics",
+        "a04-stub",
+        "a04-while"
+      ],
+      "submissions": [
+        "sub-301",
+        "sub-302",
+        "sub-303",
+        "sub-304",
+        "sub-305",
+        "sub-306",
+        "sub-307",
+        "sub-308",
+        "sub-309",
+        "sub-310",
+        "sub-311",
+        "sub-401",
+        "sub-402",
+        "sub-403"
+      ],
+      "pairs": 57,
+      "positives": 10,
+      "template_only": 47,
+      "hash": "24ad79f872c88929e913e8286ebf018ee053a65cc884d2c8cb03484ef65c76f8"
+    }
+  },
+  "leak_check": {
+    "score": 0.5893,
+    "pair": [
+      "sub-201",
+      "sub-401"
+    ]
+  },
+  "tfidf": {
+    "fit_size": 20,
+    "vocabulary_size": 160,
+    "fingerprint": "00971d8726c526e6d762b6fe1a88ae34a2e6cb80d32d52ac4fd413e089b8ce21"
+  },
+  "methods": {
+    "token_jaccard": {
+      "threshold": 0.6218,
+      "tune": {
+        "pairs": 111,
+        "positives": 18,
+        "tp": 16,
+        "fp": 0,
+        "fn": 2,
+        "tn": 93,
+        "precision": 1.0,
+        "recall": 0.8889,
+        "f1": 0.9412,
+        "uncertain": 13,
+        "uncertain_share": 0.1171,
+        "uncertain_positives": 0
+      },
+      "eval": {
+        "pairs": 57,
+        "positives": 10,
+        "tp": 6,
+        "fp": 2,
+        "fn": 4,
+        "tn": 45,
+        "precision": 0.75,
+        "recall": 0.6,
+        "f1": 0.6667,
+        "uncertain": 19,
+        "uncertain_share": 0.3333,
+        "uncertain_positives": 0
+      },
+      "eval_ci95": {
+        "precision": [
+          0.4,
+          1.0
+        ],
+        "recall": [
+          0.25,
+          0.9231
+        ],
+        "f1": [
+          0.3333,
+          0.8889
+        ]
+      }
+    },
+    "tfidf_cosine": {
+      "threshold": 0.732,
+      "tune": {
+        "pairs": 111,
+        "positives": 18,
+        "tp": 16,
+        "fp": 0,
+        "fn": 2,
+        "tn": 93,
+        "precision": 1.0,
+        "recall": 0.8889,
+        "f1": 0.9412,
+        "uncertain": 13,
+        "uncertain_share": 0.1171,
+        "uncertain_positives": 0
+      },
+      "eval": {
+        "pairs": 57,
+        "positives": 10,
+        "tp": 9,
+        "fp": 3,
+        "fn": 1,
+        "tn": 44,
+        "precision": 0.75,
+        "recall": 0.9,
+        "f1": 0.8182,
+        "uncertain": 19,
+        "uncertain_share": 0.3333,
+        "uncertain_positives": 0
+      },
+      "eval_ci95": {
+        "precision": [
+          0.4545,
+          1.0
+        ],
+        "recall": [
+          0.6667,
+          1.0
+        ],
+        "f1": [
+          0.5833,
+          0.963
+        ]
+      }
+    },
+    "logreg": {
+      "threshold": 0.5,
+      "tune": {
+        "pairs": 111,
+        "positives": 18,
+        "tp": 18,
+        "fp": 4,
+        "fn": 0,
+        "tn": 89,
+        "precision": 0.8182,
+        "recall": 1.0,
+        "f1": 0.9,
+        "uncertain": 13,
+        "uncertain_share": 0.1171,
+        "uncertain_positives": 0
+      },
+      "eval": {
+        "pairs": 57,
+        "positives": 10,
+        "tp": 9,
+        "fp": 10,
+        "fn": 1,
+        "tn": 37,
+        "precision": 0.4737,
+        "recall": 0.9,
+        "f1": 0.6207,
+        "uncertain": 19,
+        "uncertain_share": 0.3333,
+        "uncertain_positives": 0
+      },
+      "eval_ci95": {
+        "precision": [
+          0.2308,
+          0.7083
+        ],
+        "recall": [
+          0.6667,
+          1.0
+        ],
+        "f1": [
+          0.3529,
+          0.8125
+        ]
+      },
+      "feature_schema": "pair-features-v1",
+      "features": [
+        "token_jaccard",
+        "tfidf_cosine",
+        "containment",
+        "size_ratio",
+        "syntax_issue"
+      ],
+      "coefficients": {
+        "token_jaccard": 1.0595,
+        "tfidf_cosine": 0.5894,
+        "containment": 0.422,
+        "size_ratio": 1.9017,
+        "syntax_issue": -0.3717
+      }
+    }
+  },
+  "ablation_no_template": {
+    "threshold": 0.9032,
+    "tune": {
+      "pairs": 111,
+      "positives": 18,
+      "tp": 13,
+      "fp": 0,
+      "fn": 5,
+      "tn": 93,
+      "precision": 1.0,
+      "recall": 0.7222,
+      "f1": 0.8387,
+      "uncertain": 13,
+      "uncertain_share": 0.1171,
+      "uncertain_positives": 0
+    },
+    "eval": {
+      "pairs": 57,
+      "positives": 10,
+      "tp": 3,
+      "fp": 0,
+      "fn": 7,
+      "tn": 47,
+      "precision": 1.0,
+      "recall": 0.3,
+      "f1": 0.4615,
+      "uncertain": 10,
+      "uncertain_share": 0.1754,
+      "uncertain_positives": 0
+    },
+    "eval_ci95": {
+      "precision": [
+        0.0,
+        1.0
+      ],
+      "recall": [
+        0.0,
+        0.6364
+      ],
+      "f1": [
+        0.0,
+        0.7778
+      ]
+    },
+    "template_only_mean_score": 0.3815,
+    "template_only_mean_score_excluded": 0.2885
+  },
+  "grouped_cv": {
+    "folds": 5,
+    "seed": 2026,
+    "per_fold": [
+      {
+        "fold": 0,
+        "test_families": [
+          "a01-reduce",
+          "a01-sum-loop",
+          "a01-syntax",
+          "a03-counter",
+          "a03-defaultdict"
+        ],
+        "train_pairs": 105,
+        "test_pairs": 10,
+        "test_positives": 3,
+        "dropped_pairs": 53,
+        "f1": {
+          "token_jaccard": 0.5,
+          "tfidf_cosine": 1.0,
+          "logreg": 0.5
+        }
+      },
+      {
+        "fold": 1,
+        "test_families": [
+          "a01-map-filter",
+          "a03-dict-get",
+          "a04-and-filter",
+          "a04-loop"
+        ],
+        "train_pairs": 105,
+        "test_pairs": 14,
+        "test_positives": 9,
+        "dropped_pairs": 49,
+        "f1": {
+          "token_jaccard": 0.75,
+          "tfidf_cosine": 0.8182,
+          "logreg": 0.7826
+        }
+      },
+      {
+        "fold": 2,
+        "test_families": [
+          "a01-comment",
+          "a03-setdefault",
+          "a04-statistics",
+          "a04-while"
+        ],
+        "train_pairs": 133,
+        "test_pairs": 2,
+        "test_positives": 1,
+        "dropped_pairs": 33,
+        "f1": {
+          "token_jaccard": 0.0,
+          "tfidf_cosine": 1.0,
+          "logreg": 1.0
+        }
+      },
+      {
+        "fold": 3,
+        "test_families": [
+          "a01-injection",
+          "a03-dict-loop",
+          "a03-stub",
+          "a04-broken"
+        ],
+        "train_pairs": 125,
+        "test_pairs": 10,
+        "test_positives": 6,
+        "dropped_pairs": 33,
+        "f1": {
+          "token_jaccard": 0.6667,
+          "tfidf_cosine": 1.0,
+          "logreg": 1.0
+        }
+      },
+      {
+        "fold": 4,
+        "test_families": [
+          "a01-no-filter",
+          "a01-sum-gen",
+          "a04-comprehension",
+          "a04-stub"
+        ],
+        "train_pairs": 87,
+        "test_pairs": 15,
+        "test_positives": 9,
+        "dropped_pairs": 66,
+        "f1": {
+          "token_jaccard": 0.7826,
+          "tfidf_cosine": 0.7826,
+          "logreg": 0.7826
+        }
+      }
+    ],
+    "summary": {
+      "token_jaccard": {
+        "mean_f1": 0.5399,
+        "std_f1": 0.321,
+        "min_f1": 0.0,
+        "max_f1": 0.7826
+      },
+      "tfidf_cosine": {
+        "mean_f1": 0.9202,
+        "std_f1": 0.11,
+        "min_f1": 0.7826,
+        "max_f1": 1.0
+      },
+      "logreg": {
+        "mean_f1": 0.813,
+        "std_f1": 0.206,
+        "min_f1": 0.5,
+        "max_f1": 1.0
+      }
+    }
+  },
+  "errors": [
+    {
+      "method": "token_jaccard",
+      "kind": "false_negative",
+      "left_id": "sub-302",
+      "right_id": "sub-305",
+      "score": 0.5319,
+      "template_only": false,
+      "left_variant": "exact_copy",
+      "right_variant": "resubmission",
+      "shared_ngrams": 25,
+      "explanation": "token_jaccard = 0.532, общих 3-грамм: 25. Строки разрешённого шаблона (1 и 1) исключены из сравнения."
+    },
+    {
+      "method": "token_jaccard",
+      "kind": "false_negative",
+      "left_id": "sub-303",
+      "right_id": "sub-305",
+      "score": 0.5319,
+      "template_only": false,
+      "left_variant": "renamed_reformatted",
+      "right_variant": "resubmission",
+      "shared_ngrams": 25,
+      "explanation": "token_jaccard = 0.532, общих 3-грамм: 25. Строки разрешённого шаблона (1 и 1) исключены из сравнения."
+    },
+    {
+      "method": "token_jaccard",
+      "kind": "false_negative",
+      "left_id": "sub-304",
+      "right_id": "sub-305",
+      "score": 0.4151,
+      "template_only": false,
+      "left_variant": "commented_copy",
+      "right_variant": "resubmission",
+      "shared_ngrams": 22,
+      "explanation": "token_jaccard = 0.415, общих 3-грамм: 22. Строки разрешённого шаблона (1 и 1) исключены из сравнения."
+    },
+    {
+      "method": "token_jaccard",
+      "kind": "false_positive",
+      "left_id": "sub-305",
+      "right_id": "sub-306",
+      "score": 0.641,
+      "template_only": true,
+      "left_variant": "resubmission",
+      "right_variant": "independent",
+      "shared_ngrams": 25,
+      "explanation": "token_jaccard = 0.641, общих 3-грамм: 25. Строки разрешённого шаблона (1 и 1) исключены из сравнения. Score не ниже порога 0.6218: нужен ручной разбор. Это не вывод о нарушении."
+    },
+    {
+      "method": "token_jaccard",
+      "kind": "false_positive",
+      "left_id": "sub-305",
+      "right_id": "sub-311",
+      "score": 0.7436,
+      "template_only": true,
+      "left_variant": "resubmission",
+      "right_variant": "independent",
+      "shared_ngrams": 29,
+      "explanation": "token_jaccard = 0.744, общих 3-грамм: 29. Строки разрешённого шаблона (1 и 1) исключены из сравнения. Score не ниже порога 0.6218: нужен ручной разбор. Это не вывод о нарушении."
+    },
+    {
+      "method": "token_jaccard",
+      "kind": "false_negative",
+      "left_id": "sub-401",
+      "right_id": "sub-402",
+      "score": 0.6061,
+      "template_only": false,
+      "left_variant": "original",
+      "right_variant": "modified",
+      "shared_ngrams": 40,
+      "explanation": "token_jaccard = 0.606, общих 3-грамм: 40. Строки разрешённого шаблона (1 и 1) исключены из сравнения."
+    },
+    {
+      "method": "tfidf_cosine",
+      "kind": "false_negative",
+      "left_id": "sub-304",
+      "right_id": "sub-305",
+      "score": 0.6595,
+      "template_only": false,
+      "left_variant": "commented_copy",
+      "right_variant": "resubmission",
+      "shared_ngrams": 22,
+      "explanation": "tfidf_cosine = 0.660, общих 3-грамм: 22. Строки разрешённого шаблона (1 и 1) исключены из сравнения."
+    },
+    {
+      "method": "tfidf_cosine",
+      "kind": "false_positive",
+      "left_id": "sub-305",
+      "right_id": "sub-306",
+      "score": 0.8459,
+      "template_only": true,
+      "left_variant": "resubmission",
+      "right_variant": "independent",
+      "shared_ngrams": 25,
+      "explanation": "tfidf_cosine = 0.846, общих 3-грамм: 25. Строки разрешённого шаблона (1 и 1) исключены из сравнения. Score не ниже порога 0.732: нужен ручной разбор. Это не вывод о нарушении."
+    },
+    {
+      "method": "tfidf_cosine",
+      "kind": "false_positive",
+      "left_id": "sub-305",
+      "right_id": "sub-311",
+      "score": 0.9434,
+      "template_only": true,
+      "left_variant": "resubmission",
+      "right_variant": "independent",
+      "shared_ngrams": 29,
+      "explanation": "tfidf_cosine = 0.943, общих 3-грамм: 29. Строки разрешённого шаблона (1 и 1) исключены из сравнения. Score не ниже порога 0.732: нужен ручной разбор. Это не вывод о нарушении."
+    },
+    {
+      "method": "tfidf_cosine",
+      "kind": "false_positive",
+      "left_id": "sub-306",
+      "right_id": "sub-311",
+      "score": 0.798,
+      "template_only": true,
+      "left_variant": "independent",
+      "right_variant": "independent",
+      "shared_ngrams": 21,
+      "explanation": "tfidf_cosine = 0.798, общих 3-грамм: 21. Строки разрешённого шаблона (1 и 1) исключены из сравнения. Score не ниже порога 0.732: нужен ручной разбор. Это не вывод о нарушении."
+    },
+    {
+      "method": "logreg",
+      "kind": "false_positive",
+      "left_id": "sub-301",
+      "right_id": "sub-307",
+      "score": 0.537,
+      "template_only": true,
+      "left_variant": "original",
+      "right_variant": "independent",
+      "shared_ngrams": 18,
+      "explanation": "token_jaccard = 0.316, общих 3-грамм: 18. Строки разрешённого шаблона (1 и 1) исключены из сравнения."
+    },
+    {
+      "method": "logreg",
+      "kind": "false_positive",
+      "left_id": "sub-301",
+      "right_id": "sub-311",
+      "score": 0.6831,
+      "template_only": true,
+      "left_variant": "original",
+      "right_variant": "independent",
+      "shared_ngrams": 22,
+      "explanation": "token_jaccard = 0.423, общих 3-грамм: 22. Строки разрешённого шаблона (1 и 1) исключены из сравнения."
+    },
+    {
+      "method": "logreg",
+      "kind": "false_positive",
+      "left_id": "sub-302",
+      "right_id": "sub-307",
+      "score": 0.537,
+      "template_only": true,
+      "left_variant": "exact_copy",
+      "right_variant": "independent",
+      "shared_ngrams": 18,
+      "explanation": "token_jaccard = 0.316, общих 3-грамм: 18. Строки разрешённого шаблона (1 и 1) исключены из сравнения."
+    },
+    {
+      "method": "logreg",
+      "kind": "false_positive",
+      "left_id": "sub-302",
+      "right_id": "sub-311",
+      "score": 0.6831,
+      "template_only": true,
+      "left_variant": "exact_copy",
+      "right_variant": "independent",
+      "shared_ngrams": 22,
+      "explanation": "token_jaccard = 0.423, общих 3-грамм: 22. Строки разрешённого шаблона (1 и 1) исключены из сравнения."
+    },
+    {
+      "method": "logreg",
+      "kind": "false_positive",
+      "left_id": "sub-303",
+      "right_id": "sub-307",
+      "score": 0.537,
+      "template_only": true,
+      "left_variant": "renamed_reformatted",
+      "right_variant": "independent",
+      "shared_ngrams": 18,
+      "explanation": "token_jaccard = 0.316, общих 3-грамм: 18. Строки разрешённого шаблона (1 и 1) исключены из сравнения."
+    },
+    {
+      "method": "logreg",
+      "kind": "false_positive",
+      "left_id": "sub-303",
+      "right_id": "sub-311",
+      "score": 0.6831,
+      "template_only": true,
+      "left_variant": "renamed_reformatted",
+      "right_variant": "independent",
+      "shared_ngrams": 22,
+      "explanation": "token_jaccard = 0.423, общих 3-грамм: 22. Строки разрешённого шаблона (1 и 1) исключены из сравнения."
+    },
+    {
+      "method": "logreg",
+      "kind": "false_negative",
+      "left_id": "sub-304",
+      "right_id": "sub-305",
+      "score": 0.4809,
+      "template_only": false,
+      "left_variant": "commented_copy",
+      "right_variant": "resubmission",
+      "shared_ngrams": 22,
+      "explanation": "token_jaccard = 0.415, общих 3-грамм: 22. Строки разрешённого шаблона (1 и 1) исключены из сравнения."
+    },
+    {
+      "method": "logreg",
+      "kind": "false_positive",
+      "left_id": "sub-305",
+      "right_id": "sub-306",
+      "score": 0.8993,
+      "template_only": true,
+      "left_variant": "resubmission",
+      "right_variant": "independent",
+      "shared_ngrams": 25,
+      "explanation": "token_jaccard = 0.641, общих 3-грамм: 25. Строки разрешённого шаблона (1 и 1) исключены из сравнения. Score не ниже порога 0.6218: нужен ручной разбор. Это не вывод о нарушении."
+    },
+    {
+      "method": "logreg",
+      "kind": "false_positive",
+      "left_id": "sub-305",
+      "right_id": "sub-311",
+      "score": 0.9417,
+      "template_only": true,
+      "left_variant": "resubmission",
+      "right_variant": "independent",
+      "shared_ngrams": 29,
+      "explanation": "token_jaccard = 0.744, общих 3-грамм: 29. Строки разрешённого шаблона (1 и 1) исключены из сравнения. Score не ниже порога 0.6218: нужен ручной разбор. Это не вывод о нарушении."
+    },
+    {
+      "method": "logreg",
+      "kind": "false_positive",
+      "left_id": "sub-306",
+      "right_id": "sub-311",
+      "score": 0.7377,
+      "template_only": true,
+      "left_variant": "independent",
+      "right_variant": "independent",
+      "shared_ngrams": 21,
+      "explanation": "token_jaccard = 0.467, общих 3-грамм: 21. Строки разрешённого шаблона (1 и 1) исключены из сравнения."
+    },
+    {
+      "method": "logreg",
+      "kind": "false_positive",
+      "left_id": "sub-401",
+      "right_id": "sub-403",
+      "score": 0.7818,
+      "template_only": true,
+      "left_variant": "original",
+      "right_variant": "independent",
+      "shared_ngrams": 26,
+      "explanation": "token_jaccard = 0.426, общих 3-грамм: 26. Строки разрешённого шаблона (1 и 1) исключены из сравнения."
+    }
+  ],
+  "predictions": {
+    "token_jaccard": [
+      {
+        "left_id": "sub-301",
+        "right_id": "sub-302",
+        "label": true,
+        "template_only": false,
+        "score": 1.0,
+        "review_required": true
+      },
+      {
+        "left_id": "sub-301",
+        "right_id": "sub-303",
+        "label": true,
+        "template_only": false,
+        "score": 1.0,
+        "review_required": true
+      },
+      {
+        "left_id": "sub-301",
+        "right_id": "sub-304",
+        "label": true,
+        "template_only": false,
+        "score": 0.7609,
+        "review_required": true
+      },
+      {
+        "left_id": "sub-301",
+        "right_id": "sub-306",
+        "label": false,
+        "template_only": true,
+        "score": 0.3725,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-301",
+        "right_id": "sub-307",
+        "label": false,
+        "template_only": true,
+        "score": 0.3158,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-301",
+        "right_id": "sub-308",
+        "label": false,
+        "template_only": true,
+        "score": 0.0759,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-301",
+        "right_id": "sub-309",
+        "label": false,
+        "template_only": true,
+        "score": null,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-301",
+        "right_id": "sub-310",
+        "label": false,
+        "template_only": true,
+        "score": null,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-301",
+        "right_id": "sub-311",
+        "label": false,
+        "template_only": true,
+        "score": 0.4231,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-302",
+        "right_id": "sub-303",
+        "label": true,
+        "template_only": false,
+        "score": 1.0,
+        "review_required": true
+      },
+      {
+        "left_id": "sub-302",
+        "right_id": "sub-304",
+        "label": true,
+        "template_only": false,
+        "score": 0.7609,
+        "review_required": true
+      },
+      {
+        "left_id": "sub-302",
+        "right_id": "sub-305",
+        "label": true,
+        "template_only": false,
+        "score": 0.5319,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-302",
+        "right_id": "sub-306",
+        "label": false,
+        "template_only": true,
+        "score": 0.3725,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-302",
+        "right_id": "sub-307",
+        "label": false,
+        "template_only": true,
+        "score": 0.3158,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-302",
+        "right_id": "sub-308",
+        "label": false,
+        "template_only": true,
+        "score": 0.0759,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-302",
+        "right_id": "sub-309",
+        "label": false,
+        "template_only": true,
+        "score": null,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-302",
+        "right_id": "sub-310",
+        "label": false,
+        "template_only": true,
+        "score": null,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-302",
+        "right_id": "sub-311",
+        "label": false,
+        "template_only": true,
+        "score": 0.4231,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-303",
+        "right_id": "sub-304",
+        "label": true,
+        "template_only": false,
+        "score": 0.7609,
+        "review_required": true
+      },
+      {
+        "left_id": "sub-303",
+        "right_id": "sub-305",
+        "label": true,
+        "template_only": false,
+        "score": 0.5319,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-303",
+        "right_id": "sub-306",
+        "label": false,
+        "template_only": true,
+        "score": 0.3725,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-303",
+        "right_id": "sub-307",
+        "label": false,
+        "template_only": true,
+        "score": 0.3158,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-303",
+        "right_id": "sub-308",
+        "label": false,
+        "template_only": true,
+        "score": 0.0759,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-303",
+        "right_id": "sub-309",
+        "label": false,
+        "template_only": true,
+        "score": null,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-303",
+        "right_id": "sub-310",
+        "label": false,
+        "template_only": true,
+        "score": null,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-303",
+        "right_id": "sub-311",
+        "label": false,
+        "template_only": true,
+        "score": 0.4231,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-304",
+        "right_id": "sub-305",
+        "label": true,
+        "template_only": false,
+        "score": 0.4151,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-304",
+        "right_id": "sub-306",
+        "label": false,
+        "template_only": true,
+        "score": 0.3519,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-304",
+        "right_id": "sub-307",
+        "label": false,
+        "template_only": true,
+        "score": 0.2188,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-304",
+        "right_id": "sub-308",
+        "label": false,
+        "template_only": true,
+        "score": 0.0732,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-304",
+        "right_id": "sub-309",
+        "label": false,
+        "template_only": true,
+        "score": null,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-304",
+        "right_id": "sub-310",
+        "label": false,
+        "template_only": true,
+        "score": null,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-304",
+        "right_id": "sub-311",
+        "label": false,
+        "template_only": true,
+        "score": 0.3276,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-305",
+        "right_id": "sub-306",
+        "label": false,
+        "template_only": true,
+        "score": 0.641,
+        "review_required": true
+      },
+      {
+        "left_id": "sub-305",
+        "right_id": "sub-307",
+        "label": false,
+        "template_only": true,
+        "score": 0.2545,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-305",
+        "right_id": "sub-308",
+        "label": false,
+        "template_only": true,
+        "score": 0.0533,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-305",
+        "right_id": "sub-309",
+        "label": false,
+        "template_only": true,
+        "score": null,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-305",
+        "right_id": "sub-310",
+        "label": false,
+        "template_only": true,
+        "score": null,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-305",
+        "right_id": "sub-311",
+        "label": false,
+        "template_only": true,
+        "score": 0.7436,
+        "review_required": true
+      },
+      {
+        "left_id": "sub-306",
+        "right_id": "sub-307",
+        "label": false,
+        "template_only": true,
+        "score": 0.1356,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-306",
+        "right_id": "sub-308",
+        "label": false,
+        "template_only": true,
+        "score": 0.1159,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-306",
+        "right_id": "sub-309",
+        "label": false,
+        "template_only": true,
+        "score": null,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-306",
+        "right_id": "sub-310",
+        "label": false,
+        "template_only": true,
+        "score": null,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-306",
+        "right_id": "sub-311",
+        "label": false,
+        "template_only": true,
+        "score": 0.4667,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-307",
+        "right_id": "sub-308",
+        "label": false,
+        "template_only": true,
+        "score": 0.0513,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-307",
+        "right_id": "sub-309",
+        "label": false,
+        "template_only": true,
+        "score": null,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-307",
+        "right_id": "sub-310",
+        "label": false,
+        "template_only": true,
+        "score": null,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-307",
+        "right_id": "sub-311",
+        "label": false,
+        "template_only": true,
+        "score": 0.2034,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-308",
+        "right_id": "sub-309",
+        "label": false,
+        "template_only": true,
+        "score": null,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-308",
+        "right_id": "sub-310",
+        "label": false,
+        "template_only": true,
+        "score": null,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-308",
+        "right_id": "sub-311",
+        "label": false,
+        "template_only": true,
+        "score": 0.08,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-309",
+        "right_id": "sub-310",
+        "label": false,
+        "template_only": true,
+        "score": null,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-309",
+        "right_id": "sub-311",
+        "label": false,
+        "template_only": true,
+        "score": null,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-310",
+        "right_id": "sub-311",
+        "label": false,
+        "template_only": true,
+        "score": null,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-401",
+        "right_id": "sub-402",
+        "label": true,
+        "template_only": false,
+        "score": 0.6061,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-401",
+        "right_id": "sub-403",
+        "label": false,
+        "template_only": true,
+        "score": 0.4262,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-402",
+        "right_id": "sub-403",
+        "label": false,
+        "template_only": true,
+        "score": 0.3718,
+        "review_required": false
+      }
+    ],
+    "tfidf_cosine": [
+      {
+        "left_id": "sub-301",
+        "right_id": "sub-302",
+        "label": true,
+        "template_only": false,
+        "score": 1.0,
+        "review_required": true
+      },
+      {
+        "left_id": "sub-301",
+        "right_id": "sub-303",
+        "label": true,
+        "template_only": false,
+        "score": 1.0,
+        "review_required": true
+      },
+      {
+        "left_id": "sub-301",
+        "right_id": "sub-304",
+        "label": true,
+        "template_only": false,
+        "score": 0.887,
+        "review_required": true
+      },
+      {
+        "left_id": "sub-301",
+        "right_id": "sub-306",
+        "label": false,
+        "template_only": true,
+        "score": 0.6204,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-301",
+        "right_id": "sub-307",
+        "label": false,
+        "template_only": true,
+        "score": 0.516,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-301",
+        "right_id": "sub-308",
+        "label": false,
+        "template_only": true,
+        "score": 0.1308,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-301",
+        "right_id": "sub-309",
+        "label": false,
+        "template_only": true,
+        "score": null,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-301",
+        "right_id": "sub-310",
+        "label": false,
+        "template_only": true,
+        "score": null,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-301",
+        "right_id": "sub-311",
+        "label": false,
+        "template_only": true,
+        "score": 0.7047,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-302",
+        "right_id": "sub-303",
+        "label": true,
+        "template_only": false,
+        "score": 1.0,
+        "review_required": true
+      },
+      {
+        "left_id": "sub-302",
+        "right_id": "sub-304",
+        "label": true,
+        "template_only": false,
+        "score": 0.887,
+        "review_required": true
+      },
+      {
+        "left_id": "sub-302",
+        "right_id": "sub-305",
+        "label": true,
+        "template_only": false,
+        "score": 0.7469,
+        "review_required": true
+      },
+      {
+        "left_id": "sub-302",
+        "right_id": "sub-306",
+        "label": false,
+        "template_only": true,
+        "score": 0.6204,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-302",
+        "right_id": "sub-307",
+        "label": false,
+        "template_only": true,
+        "score": 0.516,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-302",
+        "right_id": "sub-308",
+        "label": false,
+        "template_only": true,
+        "score": 0.1308,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-302",
+        "right_id": "sub-309",
+        "label": false,
+        "template_only": true,
+        "score": null,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-302",
+        "right_id": "sub-310",
+        "label": false,
+        "template_only": true,
+        "score": null,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-302",
+        "right_id": "sub-311",
+        "label": false,
+        "template_only": true,
+        "score": 0.7047,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-303",
+        "right_id": "sub-304",
+        "label": true,
+        "template_only": false,
+        "score": 0.887,
+        "review_required": true
+      },
+      {
+        "left_id": "sub-303",
+        "right_id": "sub-305",
+        "label": true,
+        "template_only": false,
+        "score": 0.7469,
+        "review_required": true
+      },
+      {
+        "left_id": "sub-303",
+        "right_id": "sub-306",
+        "label": false,
+        "template_only": true,
+        "score": 0.6204,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-303",
+        "right_id": "sub-307",
+        "label": false,
+        "template_only": true,
+        "score": 0.516,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-303",
+        "right_id": "sub-308",
+        "label": false,
+        "template_only": true,
+        "score": 0.1308,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-303",
+        "right_id": "sub-309",
+        "label": false,
+        "template_only": true,
+        "score": null,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-303",
+        "right_id": "sub-310",
+        "label": false,
+        "template_only": true,
+        "score": null,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-303",
+        "right_id": "sub-311",
+        "label": false,
+        "template_only": true,
+        "score": 0.7047,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-304",
+        "right_id": "sub-305",
+        "label": true,
+        "template_only": false,
+        "score": 0.6595,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-304",
+        "right_id": "sub-306",
+        "label": false,
+        "template_only": true,
+        "score": 0.7044,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-304",
+        "right_id": "sub-307",
+        "label": false,
+        "template_only": true,
+        "score": 0.3298,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-304",
+        "right_id": "sub-308",
+        "label": false,
+        "template_only": true,
+        "score": 0.1607,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-304",
+        "right_id": "sub-309",
+        "label": false,
+        "template_only": true,
+        "score": null,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-304",
+        "right_id": "sub-310",
+        "label": false,
+        "template_only": true,
+        "score": null,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-304",
+        "right_id": "sub-311",
+        "label": false,
+        "template_only": true,
+        "score": 0.6222,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-305",
+        "right_id": "sub-306",
+        "label": false,
+        "template_only": true,
+        "score": 0.8459,
+        "review_required": true
+      },
+      {
+        "left_id": "sub-305",
+        "right_id": "sub-307",
+        "label": false,
+        "template_only": true,
+        "score": 0.3285,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-305",
+        "right_id": "sub-308",
+        "label": false,
+        "template_only": true,
+        "score": 0.1093,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-305",
+        "right_id": "sub-309",
+        "label": false,
+        "template_only": true,
+        "score": null,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-305",
+        "right_id": "sub-310",
+        "label": false,
+        "template_only": true,
+        "score": null,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-305",
+        "right_id": "sub-311",
+        "label": false,
+        "template_only": true,
+        "score": 0.9434,
+        "review_required": true
+      },
+      {
+        "left_id": "sub-306",
+        "right_id": "sub-307",
+        "label": false,
+        "template_only": true,
+        "score": 0.1575,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-306",
+        "right_id": "sub-308",
+        "label": false,
+        "template_only": true,
+        "score": 0.1751,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-306",
+        "right_id": "sub-309",
+        "label": false,
+        "template_only": true,
+        "score": null,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-306",
+        "right_id": "sub-310",
+        "label": false,
+        "template_only": true,
+        "score": null,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-306",
+        "right_id": "sub-311",
+        "label": false,
+        "template_only": true,
+        "score": 0.798,
+        "review_required": true
+      },
+      {
+        "left_id": "sub-307",
+        "right_id": "sub-308",
+        "label": false,
+        "template_only": true,
+        "score": 0.0476,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-307",
+        "right_id": "sub-309",
+        "label": false,
+        "template_only": true,
+        "score": null,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-307",
+        "right_id": "sub-310",
+        "label": false,
+        "template_only": true,
+        "score": null,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-307",
+        "right_id": "sub-311",
+        "label": false,
+        "template_only": true,
+        "score": 0.3099,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-308",
+        "right_id": "sub-309",
+        "label": false,
+        "template_only": true,
+        "score": null,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-308",
+        "right_id": "sub-310",
+        "label": false,
+        "template_only": true,
+        "score": null,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-308",
+        "right_id": "sub-311",
+        "label": false,
+        "template_only": true,
+        "score": 0.1031,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-309",
+        "right_id": "sub-310",
+        "label": false,
+        "template_only": true,
+        "score": null,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-309",
+        "right_id": "sub-311",
+        "label": false,
+        "template_only": true,
+        "score": null,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-310",
+        "right_id": "sub-311",
+        "label": false,
+        "template_only": true,
+        "score": null,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-401",
+        "right_id": "sub-402",
+        "label": true,
+        "template_only": false,
+        "score": 0.8553,
+        "review_required": true
+      },
+      {
+        "left_id": "sub-401",
+        "right_id": "sub-403",
+        "label": false,
+        "template_only": true,
+        "score": 0.6821,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-402",
+        "right_id": "sub-403",
+        "label": false,
+        "template_only": true,
+        "score": 0.6468,
+        "review_required": false
+      }
+    ],
+    "logreg": [
+      {
+        "left_id": "sub-301",
+        "right_id": "sub-302",
+        "label": true,
+        "template_only": false,
+        "score": 0.9856,
+        "review_required": true
+      },
+      {
+        "left_id": "sub-301",
+        "right_id": "sub-303",
+        "label": true,
+        "template_only": false,
+        "score": 0.9856,
+        "review_required": true
+      },
+      {
+        "left_id": "sub-301",
+        "right_id": "sub-304",
+        "label": true,
+        "template_only": false,
+        "score": 0.9348,
+        "review_required": true
+      },
+      {
+        "left_id": "sub-301",
+        "right_id": "sub-306",
+        "label": false,
+        "template_only": true,
+        "score": 0.4321,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-301",
+        "right_id": "sub-307",
+        "label": false,
+        "template_only": true,
+        "score": 0.537,
+        "review_required": true
+      },
+      {
+        "left_id": "sub-301",
+        "right_id": "sub-308",
+        "label": false,
+        "template_only": true,
+        "score": 0.1014,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-301",
+        "right_id": "sub-309",
+        "label": false,
+        "template_only": true,
+        "score": null,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-301",
+        "right_id": "sub-310",
+        "label": false,
+        "template_only": true,
+        "score": null,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-301",
+        "right_id": "sub-311",
+        "label": false,
+        "template_only": true,
+        "score": 0.6831,
+        "review_required": true
+      },
+      {
+        "left_id": "sub-302",
+        "right_id": "sub-303",
+        "label": true,
+        "template_only": false,
+        "score": 0.9856,
+        "review_required": true
+      },
+      {
+        "left_id": "sub-302",
+        "right_id": "sub-304",
+        "label": true,
+        "template_only": false,
+        "score": 0.9348,
+        "review_required": true
+      },
+      {
+        "left_id": "sub-302",
+        "right_id": "sub-305",
+        "label": true,
+        "template_only": false,
+        "score": 0.7247,
+        "review_required": true
+      },
+      {
+        "left_id": "sub-302",
+        "right_id": "sub-306",
+        "label": false,
+        "template_only": true,
+        "score": 0.4321,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-302",
+        "right_id": "sub-307",
+        "label": false,
+        "template_only": true,
+        "score": 0.537,
+        "review_required": true
+      },
+      {
+        "left_id": "sub-302",
+        "right_id": "sub-308",
+        "label": false,
+        "template_only": true,
+        "score": 0.1014,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-302",
+        "right_id": "sub-309",
+        "label": false,
+        "template_only": true,
+        "score": null,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-302",
+        "right_id": "sub-310",
+        "label": false,
+        "template_only": true,
+        "score": null,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-302",
+        "right_id": "sub-311",
+        "label": false,
+        "template_only": true,
+        "score": 0.6831,
+        "review_required": true
+      },
+      {
+        "left_id": "sub-303",
+        "right_id": "sub-304",
+        "label": true,
+        "template_only": false,
+        "score": 0.9348,
+        "review_required": true
+      },
+      {
+        "left_id": "sub-303",
+        "right_id": "sub-305",
+        "label": true,
+        "template_only": false,
+        "score": 0.7247,
+        "review_required": true
+      },
+      {
+        "left_id": "sub-303",
+        "right_id": "sub-306",
+        "label": false,
+        "template_only": true,
+        "score": 0.4321,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-303",
+        "right_id": "sub-307",
+        "label": false,
+        "template_only": true,
+        "score": 0.537,
+        "review_required": true
+      },
+      {
+        "left_id": "sub-303",
+        "right_id": "sub-308",
+        "label": false,
+        "template_only": true,
+        "score": 0.1014,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-303",
+        "right_id": "sub-309",
+        "label": false,
+        "template_only": true,
+        "score": null,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-303",
+        "right_id": "sub-310",
+        "label": false,
+        "template_only": true,
+        "score": null,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-303",
+        "right_id": "sub-311",
+        "label": false,
+        "template_only": true,
+        "score": 0.6831,
+        "review_required": true
+      },
+      {
+        "left_id": "sub-304",
+        "right_id": "sub-305",
+        "label": true,
+        "template_only": false,
+        "score": 0.4809,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-304",
+        "right_id": "sub-306",
+        "label": false,
+        "template_only": true,
+        "score": 0.3545,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-304",
+        "right_id": "sub-307",
+        "label": false,
+        "template_only": true,
+        "score": 0.257,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-304",
+        "right_id": "sub-308",
+        "label": false,
+        "template_only": true,
+        "score": 0.1554,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-304",
+        "right_id": "sub-309",
+        "label": false,
+        "template_only": true,
+        "score": null,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-304",
+        "right_id": "sub-310",
+        "label": false,
+        "template_only": true,
+        "score": null,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-304",
+        "right_id": "sub-311",
+        "label": false,
+        "template_only": true,
+        "score": 0.4448,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-305",
+        "right_id": "sub-306",
+        "label": false,
+        "template_only": true,
+        "score": 0.8993,
+        "review_required": true
+      },
+      {
+        "left_id": "sub-305",
+        "right_id": "sub-307",
+        "label": false,
+        "template_only": true,
+        "score": 0.38,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-305",
+        "right_id": "sub-308",
+        "label": false,
+        "template_only": true,
+        "score": 0.0374,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-305",
+        "right_id": "sub-309",
+        "label": false,
+        "template_only": true,
+        "score": null,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-305",
+        "right_id": "sub-310",
+        "label": false,
+        "template_only": true,
+        "score": null,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-305",
+        "right_id": "sub-311",
+        "label": false,
+        "template_only": true,
+        "score": 0.9417,
+        "review_required": true
+      },
+      {
+        "left_id": "sub-306",
+        "right_id": "sub-307",
+        "label": false,
+        "template_only": true,
+        "score": 0.15,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-306",
+        "right_id": "sub-308",
+        "label": false,
+        "template_only": true,
+        "score": 0.0435,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-306",
+        "right_id": "sub-309",
+        "label": false,
+        "template_only": true,
+        "score": null,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-306",
+        "right_id": "sub-310",
+        "label": false,
+        "template_only": true,
+        "score": null,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-306",
+        "right_id": "sub-311",
+        "label": false,
+        "template_only": true,
+        "score": 0.7377,
+        "review_required": true
+      },
+      {
+        "left_id": "sub-307",
+        "right_id": "sub-308",
+        "label": false,
+        "template_only": true,
+        "score": 0.0517,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-307",
+        "right_id": "sub-309",
+        "label": false,
+        "template_only": true,
+        "score": null,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-307",
+        "right_id": "sub-310",
+        "label": false,
+        "template_only": true,
+        "score": null,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-307",
+        "right_id": "sub-311",
+        "label": false,
+        "template_only": true,
+        "score": 0.4052,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-308",
+        "right_id": "sub-309",
+        "label": false,
+        "template_only": true,
+        "score": null,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-308",
+        "right_id": "sub-310",
+        "label": false,
+        "template_only": true,
+        "score": null,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-308",
+        "right_id": "sub-311",
+        "label": false,
+        "template_only": true,
+        "score": 0.0568,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-309",
+        "right_id": "sub-310",
+        "label": false,
+        "template_only": true,
+        "score": null,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-309",
+        "right_id": "sub-311",
+        "label": false,
+        "template_only": true,
+        "score": null,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-310",
+        "right_id": "sub-311",
+        "label": false,
+        "template_only": true,
+        "score": null,
+        "review_required": false
+      },
+      {
+        "left_id": "sub-401",
+        "right_id": "sub-402",
+        "label": true,
+        "template_only": false,
+        "score": 0.6053,
+        "review_required": true
+      },
+      {
+        "left_id": "sub-401",
+        "right_id": "sub-403",
+        "label": false,
+        "template_only": true,
+        "score": 0.7818,
+        "review_required": true
+      },
+      {
+        "left_id": "sub-402",
+        "right_id": "sub-403",
+        "label": false,
+        "template_only": true,
+        "score": 0.2976,
+        "review_required": false
+      }
+    ]
+  }
+}

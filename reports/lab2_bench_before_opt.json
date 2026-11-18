@@ -1,0 +1,221 @@
+{
+  "params": {
+    "sizes": [
+      100,
+      1000,
+      5000
+    ],
+    "repeats": 3,
+    "seed": 2026,
+    "queries": 20,
+    "k": 5,
+    "all_pairs_max": 1000,
+    "config": "similarity-v2"
+  },
+  "environment": {
+    "python": "3.14.7",
+    "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+    "cpu": "12th Gen Intel(R) Core(TM) i7-12700KF"
+  },
+  "sizes": {
+    "100": {
+      "ingest": {
+        "median_ms": 16.32,
+        "runs_ms": [
+          57.02,
+          16.32,
+          16.04
+        ],
+        "per_record_us": 163.2,
+        "peak_mib": 0.61
+      },
+      "compared_per_query": 32.0,
+      "top_k_token": {
+        "median_ms": 0.23,
+        "runs_ms": [
+          0.25,
+          0.22,
+          0.23
+        ]
+      },
+      "top_k_tfidf_cold": {
+        "median_ms": 8.69,
+        "runs_ms": [
+          8.24,
+          10.38,
+          8.69
+        ]
+      },
+      "top_k_tfidf_warm": {
+        "median_ms": 1.32,
+        "runs_ms": [
+          1.3,
+          1.33,
+          1.32
+        ]
+      },
+      "tfidf_peak_mib": 0.62,
+      "all_pairs_token": {
+        "median_ms": 2.26,
+        "runs_ms": [
+          2.11,
+          2.32,
+          2.26
+        ],
+        "pairs": 1659,
+        "per_pair_us": 1.362
+      }
+    },
+    "1000": {
+      "ingest": {
+        "median_ms": 155.71,
+        "runs_ms": [
+          156.02,
+          153.81,
+          155.71
+        ],
+        "per_record_us": 155.71,
+        "peak_mib": 5.93
+      },
+      "compared_per_query": 341.1,
+      "top_k_token": {
+        "median_ms": 0.75,
+        "runs_ms": [
+          0.83,
+          0.75,
+          0.73
+        ]
+      },
+      "top_k_tfidf_cold": {
+        "median_ms": 87.73,
+        "runs_ms": [
+          87.85,
+          87.55,
+          87.73
+        ]
+      },
+      "top_k_tfidf_warm": {
+        "median_ms": 10.93,
+        "runs_ms": [
+          11.18,
+          10.68,
+          10.93
+        ]
+      },
+      "tfidf_peak_mib": 6.16,
+      "all_pairs_token": {
+        "median_ms": 186.96,
+        "runs_ms": [
+          186.75,
+          189.66,
+          186.96
+        ],
+        "pairs": 168171,
+        "per_pair_us": 1.112
+      }
+    },
+    "5000": {
+      "ingest": {
+        "median_ms": 770.21,
+        "runs_ms": [
+          766.81,
+          827.39,
+          770.21
+        ],
+        "per_record_us": 154.04,
+        "peak_mib": 29.25
+      },
+      "compared_per_query": 1760.4,
+      "top_k_token": {
+        "median_ms": 3.86,
+        "runs_ms": [
+          3.9,
+          3.82,
+          3.86
+        ]
+      },
+      "top_k_tfidf_cold": {
+        "median_ms": 534.41,
+        "runs_ms": [
+          510.71,
+          534.41,
+          543.68
+        ]
+      },
+      "top_k_tfidf_warm": {
+        "median_ms": 63.34,
+        "runs_ms": [
+          59.74,
+          63.47,
+          63.34
+        ]
+      },
+      "tfidf_peak_mib": 30.98
+    }
+  },
+  "profile_ingest": {
+    "size": 1000,
+    "top_by_tottime": [
+      {
+        "function": "features.py:71:_tokens",
+        "calls": 1966,
+        "tottime_ms": 39.8,
+        "cumtime_ms": 129.7
+      },
+      {
+        "function": "~:0:<built-in method builtins.compile>",
+        "calls": 966,
+        "tottime_ms": 38.9,
+        "cumtime_ms": 38.9
+      },
+      {
+        "function": "tokenize.py:581:_generate_tokens_from_c_tokenizer",
+        "calls": 78643,
+        "tottime_ms": 36.9,
+        "cumtime_ms": 73.2
+      },
+      {
+        "function": "features.py:110:extract_features",
+        "calls": 1000,
+        "tottime_ms": 30.6,
+        "cumtime_ms": 295.4
+      },
+      {
+        "function": "__init__.py:453:_make",
+        "calls": 76677,
+        "tottime_ms": 20.8,
+        "cumtime_ms": 36.3
+      },
+      {
+        "function": "~:0:<method 'join' of 'str' objects>",
+        "calls": 32132,
+        "tottime_ms": 18.8,
+        "cumtime_ms": 27.6
+      },
+      {
+        "function": "features.py:87:_line_signatures",
+        "calls": 1932,
+        "tottime_ms": 16.5,
+        "cumtime_ms": 26.7
+      },
+      {
+        "function": "encoder.py:207:iterencode",
+        "calls": 2000,
+        "tottime_ms": 14.2,
+        "cumtime_ms": 14.2
+      },
+      {
+        "function": "~:0:<method 'append' of 'list' objects>",
+        "calls": 152995,
+        "tottime_ms": 14.0,
+        "cumtime_ms": 14.0
+      },
+      {
+        "function": "~:0:<method 'setdefault' of 'dict' objects>",
+        "calls": 92070,
+        "tottime_ms": 10.0,
+        "cumtime_ms": 10.0
+      }
+    ]
+  }
+}
