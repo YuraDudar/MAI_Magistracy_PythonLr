@@ -44,6 +44,9 @@ class AnalysisJob(DomainModel):
     started_at: AwareTimestamp | None = None
     finished_at: AwareTimestamp | None = None
     error_code: str | None = None
+    mlflow_run: str | None = None
+    report_id: str | None = None
+    cache_hit: bool = False
 
     @classmethod
     def pending(cls, request: AnalysisInput, attempt_no: int = 1) -> "AnalysisJob":

@@ -1,0 +1,268 @@
+{
+  "python": "3.14.4",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 151 Stepping 2, GenuineIntel",
+  "repeats": 3,
+  "jobs_per_repeat": 20,
+  "submission_ids": [
+    "sub-001",
+    "sub-002",
+    "sub-003",
+    "sub-004",
+    "sub-005",
+    "sub-006",
+    "sub-007",
+    "sub-008",
+    "sub-009",
+    "sub-010",
+    "sub-011",
+    "sub-012",
+    "sub-013",
+    "sub-014",
+    "sub-201",
+    "sub-202",
+    "sub-203",
+    "sub-204",
+    "sub-205",
+    "sub-206"
+  ],
+  "limits": {
+    "concurrency_limit": 3,
+    "queue_limit": 20,
+    "timeout_seconds": 15.0,
+    "batch_size": 6
+  },
+  "rows": [
+    {
+      "analyzer": "model-stub",
+      "backend": "thread",
+      "concurrency": 1,
+      "batch_size": 6,
+      "delay_ms": 40,
+      "wall_s": 0.8251,
+      "jobs_per_s": 24.24,
+      "p50_ms": 123.86,
+      "p95_ms": 247.09,
+      "errors": 0,
+      "review_required": 20,
+      "output_hashes": [
+        "58ea972f6063016acfff3e18f03df565e4a40a0160e4e675fea4a74827e94387"
+      ],
+      "wall_samples_s": [
+        0.828,
+        0.8251,
+        0.8241
+      ]
+    },
+    {
+      "analyzer": "model-stub",
+      "backend": "thread",
+      "concurrency": 3,
+      "batch_size": 6,
+      "delay_ms": 40,
+      "wall_s": 0.2942,
+      "jobs_per_s": 67.98,
+      "p50_ms": 42.57,
+      "p95_ms": 84.49,
+      "errors": 0,
+      "review_required": 20,
+      "output_hashes": [
+        "58ea972f6063016acfff3e18f03df565e4a40a0160e4e675fea4a74827e94387"
+      ],
+      "wall_samples_s": [
+        0.2939,
+        0.2945,
+        0.2942
+      ]
+    },
+    {
+      "analyzer": "model-stub",
+      "backend": "async",
+      "concurrency": 3,
+      "batch_size": 1,
+      "delay_ms": 40,
+      "wall_s": 0.9288,
+      "jobs_per_s": 21.53,
+      "p50_ms": 46.24,
+      "p95_ms": 47.61,
+      "errors": 0,
+      "review_required": 20,
+      "output_hashes": [
+        "58ea972f6063016acfff3e18f03df565e4a40a0160e4e675fea4a74827e94387"
+      ],
+      "wall_samples_s": [
+        0.9326,
+        0.9288,
+        0.9281
+      ]
+    },
+    {
+      "analyzer": "model-stub",
+      "backend": "async",
+      "concurrency": 3,
+      "batch_size": 3,
+      "delay_ms": 40,
+      "wall_s": 0.3255,
+      "jobs_per_s": 61.45,
+      "p50_ms": 46.37,
+      "p95_ms": 47.91,
+      "errors": 0,
+      "review_required": 20,
+      "output_hashes": [
+        "58ea972f6063016acfff3e18f03df565e4a40a0160e4e675fea4a74827e94387"
+      ],
+      "wall_samples_s": [
+        0.3274,
+        0.3255,
+        0.3226
+      ]
+    },
+    {
+      "analyzer": "model-stub",
+      "backend": "async",
+      "concurrency": 3,
+      "batch_size": 6,
+      "delay_ms": 40,
+      "wall_s": 0.326,
+      "jobs_per_s": 61.34,
+      "p50_ms": 47.19,
+      "p95_ms": 94.1,
+      "errors": 0,
+      "review_required": 20,
+      "output_hashes": [
+        "58ea972f6063016acfff3e18f03df565e4a40a0160e4e675fea4a74827e94387"
+      ],
+      "wall_samples_s": [
+        0.326,
+        0.3295,
+        0.3243
+      ]
+    },
+    {
+      "analyzer": "model-stub",
+      "backend": "async",
+      "concurrency": 3,
+      "batch_size": 20,
+      "delay_ms": 40,
+      "wall_s": 0.3261,
+      "jobs_per_s": 61.33,
+      "p50_ms": 184.92,
+      "p95_ms": 325.09,
+      "errors": 0,
+      "review_required": 20,
+      "output_hashes": [
+        "58ea972f6063016acfff3e18f03df565e4a40a0160e4e675fea4a74827e94387"
+      ],
+      "wall_samples_s": [
+        0.3236,
+        0.327,
+        0.3261
+      ]
+    },
+    {
+      "analyzer": "requirements",
+      "backend": "thread",
+      "concurrency": 3,
+      "batch_size": 6,
+      "delay_ms": 0,
+      "wall_s": 0.0082,
+      "jobs_per_s": 2428.98,
+      "p50_ms": 1.66,
+      "p95_ms": 2.37,
+      "errors": 0,
+      "review_required": 7,
+      "output_hashes": [
+        "7035cb5e3fbf1a6004039af8e26bb8badf4d48a39a744fb8b6643d1e41900048"
+      ],
+      "wall_samples_s": [
+        0.02,
+        0.0074,
+        0.0082
+      ]
+    },
+    {
+      "analyzer": "requirements",
+      "backend": "process",
+      "concurrency": 1,
+      "batch_size": 6,
+      "delay_ms": 0,
+      "wall_s": 9.005,
+      "jobs_per_s": 2.22,
+      "p50_ms": 1349.14,
+      "p95_ms": 2716.04,
+      "errors": 0,
+      "review_required": 7,
+      "output_hashes": [
+        "7035cb5e3fbf1a6004039af8e26bb8badf4d48a39a744fb8b6643d1e41900048"
+      ],
+      "wall_samples_s": [
+        9.005,
+        8.8888,
+        9.0729
+      ]
+    },
+    {
+      "analyzer": "requirements",
+      "backend": "process",
+      "concurrency": 3,
+      "batch_size": 6,
+      "delay_ms": 0,
+      "wall_s": 3.2466,
+      "jobs_per_s": 6.16,
+      "p50_ms": 503.47,
+      "p95_ms": 958.0,
+      "errors": 0,
+      "review_required": 7,
+      "output_hashes": [
+        "7035cb5e3fbf1a6004039af8e26bb8badf4d48a39a744fb8b6643d1e41900048"
+      ],
+      "wall_samples_s": [
+        3.3609,
+        3.2466,
+        3.2433
+      ]
+    },
+    {
+      "analyzer": "model-stub",
+      "backend": "process",
+      "concurrency": 1,
+      "batch_size": 6,
+      "delay_ms": 0,
+      "wall_s": 8.8739,
+      "jobs_per_s": 2.25,
+      "p50_ms": 1347.67,
+      "p95_ms": 2663.04,
+      "errors": 0,
+      "review_required": 20,
+      "output_hashes": [
+        "58ea972f6063016acfff3e18f03df565e4a40a0160e4e675fea4a74827e94387"
+      ],
+      "wall_samples_s": [
+        8.982,
+        8.8739,
+        8.7338
+      ]
+    },
+    {
+      "analyzer": "model-stub",
+      "backend": "process",
+      "concurrency": 3,
+      "batch_size": 6,
+      "delay_ms": 0,
+      "wall_s": 3.3693,
+      "jobs_per_s": 5.94,
+      "p50_ms": 565.23,
+      "p95_ms": 1119.15,
+      "errors": 0,
+      "review_required": 20,
+      "output_hashes": [
+        "58ea972f6063016acfff3e18f03df565e4a40a0160e4e675fea4a74827e94387"
+      ],
+      "wall_samples_s": [
+        3.3049,
+        3.753,
+        3.3693
+      ]
+    }
+  ]
+}

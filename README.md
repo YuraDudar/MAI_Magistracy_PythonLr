@@ -16,6 +16,7 @@
 - [Быстрый старт](#быстрый-старт)
 - [ЛР 1 — Приём работ и расширяемые анализаторы](#лр-1--приём-работ-и-расширяемые-анализаторы)
 - [ЛР 2 — Анализ сходства и оценка качества](#лр-2--анализ-сходства-и-оценка-качества)
+- [ЛР 3 — Конкурентная обработка и состояние системы](#лр-3--конкурентная-обработка-и-состояние-системы)
 - [Проверки качества](#проверки-качества)
 - [Структура проекта](#структура-проекта)
 - [Технологический стек](#технологический-стек)
@@ -28,7 +29,7 @@
 |---|---|---|---|---|
 | 1 | Приём работ и расширяемые анализаторы | готово (основной + углублённый уровень) | `lab-1-stage-a`, `lab-1` | [reports/lab1.md](reports/lab1.md) |
 | 2 | Анализ сходства и оценка качества | готово (основной + углублённый уровень) | `lab-2-stage-a`, `lab-2` | [reports/lab2.md](reports/lab2.md) |
-| 3 | Конкурентная обработка и состояние системы | — | — | — |
+| 3 | Конкурентная обработка и состояние системы | готово (основной + углублённый уровень) | `lab-3-stage-a`, `lab-3` | [reports/lab3.md](reports/lab3.md) |
 | 4 | Надёжность интеллектуального сервиса и релиз | — | — | — |
 
 ---
@@ -62,7 +63,7 @@ python -m pip install -e ".[dev]"
 
 `-e` — editable-установка для разработки, `[dev]` добавляет pytest, mypy и ruff. После установки доступна команда `school-lab` (то же самое: `python -m school_lab.cli`).
 
-Для эксперимента ЛР 2 с записью в MLflow нужен extra `mlops`:
+Для эксперимента ЛР 2 и HTTP-сервиса ЛР 3 нужен extra `mlops`:
 
 ```powershell
 python -m pip install -e ".[dev,mlops]"
@@ -77,7 +78,7 @@ python -m pytest
 school-lab import data\submissions.jsonl
 ```
 
-Ожидается `263 passed` (без пакета mlflow тест записи эксперимента пропускается: `262 passed, 1 skipped`) и JSON с 12 принятыми сдачами.
+С extra `mlops` ожидается `277 passed`, без него тест записи эксперимента пропускается. Команда импорта возвращает JSON с 12 принятыми сдачами.
 
 ---
 
@@ -330,10 +331,61 @@ tfidf_cosine = 0.732
 
 ---
 
+## ЛР 3 — Конкурентная обработка и состояние системы
+
+FastAPI принимает сдачу, сохраняет её в SQLite и по отдельному запросу ставит анализ в очередь. Студент получает доступ к своим сдачам, преподаватель — к сдачам назначенных ему заданий. Сервис запускает `requirements` (проверку требований) или `model-stub` (локальный модельный адаптер с числовыми признаками из `configs/ml.toml`). Оба возвращают отчёт ЛР 1. Учебный корпус для замеров взят из ЛР 2.
+
+### Запуск
+
+Из корня проекта в активированном окружении:
+
+```powershell
+python -m pip install -e ".[dev,mlops]"
+python scripts/init_lab3.py
+python -m uvicorn school_lab.api:create_app --factory --host 127.0.0.1 --port 8000
+```
+
+Инициализация однократно создаёт случайные учебные токены в `out/lab3-access.json`. База сервиса — `out/lab3.sqlite`, история MLflow — `out/mlflow.db`. Сервис работает с одним процессом Uvicorn. Параметры исполнителя лежат в `configs/lab3.toml`: 3 активных задания, до 20 ожидающих, 15 секунд на выполнение. Переполнение возвращает HTTP 429, сдача остаётся в базе.
+
+### Первая сдача и отчёт
+
+Во втором окне PowerShell из корня проекта:
+
+```powershell
+$base = 'http://127.0.0.1:8000'
+$access = Get-Content -Raw -Encoding UTF8 out/lab3-access.json | ConvertFrom-Json
+$token = ($access.PSObject.Properties | Where-Object { $_.Value.subject -eq 'student-001' }).Name
+$headers = @{ Authorization = "Bearer $token"; 'Idempotency-Key' = [guid]::NewGuid().ToString() }
+$record = Get-Content -Encoding UTF8 data/submissions.jsonl -TotalCount 1
+Invoke-RestMethod "$base/submissions" -Method Post -Headers $headers -ContentType 'application/json' -Body ([Text.Encoding]::UTF8.GetBytes($record))
+$job = Invoke-RestMethod "$base/submissions/sub-001/analysis" -Method Post -Headers $headers -ContentType 'application/json' -Body '{"analyzer_id":"model-stub"}'
+do {
+    $state = Invoke-RestMethod "$base/jobs/$($job.job_id)" -Headers $headers
+    if ($state.status -in 'pending','running') { Start-Sleep -Milliseconds 100 }
+} while ($state.status -in 'pending','running')
+$state | Select-Object status, attempt_no, error_code, cache_hit, mlflow_run
+Invoke-RestMethod "$base/submissions/sub-001/reports" -Headers $headers | ConvertTo-Json -Depth 8
+```
+
+После перезапуска сервера последний запрос вернёт сохранённый отчёт. Повтор запроса анализа с прежним ключом вернёт тот же `job_id`. Для запуска `requirements` задайте новый ключ. Swagger UI доступен по адресу [localhost:8000/docs](http://127.0.0.1:8000/docs).
+
+| Маршрут | Результат |
+|---|---|
+| `POST /submissions` | Приём, дубликат или конфликт содержимого |
+| `POST /submissions/{id}/analysis` | 202 и попытка анализа. Заголовок `Idempotency-Key` обязателен, конфликт ключа даёт 409 |
+| `GET /jobs/{id}` | Статус, версия анализатора, хеши, время, ссылка на MLflow |
+| `POST /jobs/{id}/cancel` | Отмена в очереди или во время исполнения, возврат итогового состояния |
+| `GET /submissions/{id}/jobs` | История попыток, включая ошибки и отмены |
+| `GET /submissions/{id}/reports` | Сохранённые отчёты по сдаче |
+
+**Углублённый уровень.** Кеш учитывает хеш сдачи, идентификатор и версию анализатора, конфигурацию и рубрику задания. Новый ключ при попадании в кеш создаёт попытку со ссылкой на исходный отчёт и его MLflow run. Пакетный замер сравнивает размеры пакета, wall time, throughput, задержки p50/p95 и число ошибок. Параметр `batch_size` задаёт размер группы в пакетном запуске. [Отчёт ЛР 3](reports/lab3.md) · [Результаты замеров](reports/lab3_bench.json)
+
+---
+
 ## Проверки качества
 
 ```powershell
-python -m pytest                 # 263 теста
+python -m pytest                 # 277 тестов с extra mlops
 python -m pytest -v -k contract  # только контрактные тесты
 mypy                             # строгая проверка типов (src, tests, scripts)
 ruff check .                     # линтер
@@ -346,6 +398,7 @@ ruff format --check .            # форматирование
 python scripts/bench_lab1.py --out reports/lab1_bench.json
 python scripts/bench_lab2.py --out reports/lab2_bench.json
 python scripts/experiment_lab2.py --out reports/lab2_experiment.json
+python scripts/bench_lab3.py --out reports/lab3_bench.json
 ```
 
 Проверка установки в чистое окружение (без `-e`, вне каталога проекта):
@@ -389,6 +442,11 @@ cd $env:TEMP
 │   ├── evaluation.py         # порог, матрица ошибок, бутстреп, фолды по семействам
 │   ├── pair_model.py         # признаки пары и классификатор
 │   ├── experiment.py         # эксперимент ЛР 2 и запись в MLflow
+│   ├── jobs.py               # попытка анализа и лимиты
+│   ├── executor.py           # очередь, выполнение, тайм-аут и отмена
+│   ├── job_worker.py         # синхронный анализатор в дочернем процессе
+│   ├── job_store.py          # транзакции, история и кеш SQLite
+│   ├── api.py                # FastAPI, контроль доступа и ссылка на MLflow run
 │   ├── app.py                # сборка зависимостей
 │   └── cli.py                # команды import, analyze и similarity
 ├── tests/                    # unit, контрактные и интеграционные тесты
@@ -405,6 +463,7 @@ cd $env:TEMP
 | Модели и валидация | Pydantic 2 (strict, frozen, extra=forbid) |
 | Сходство и ML | tokenize, scikit-learn (TF-IDF, логистическая регрессия) |
 | Эксперименты | MLflow (extra `mlops`) |
+| Сервис анализа | FastAPI, Uvicorn, asyncio, sqlite3 |
 | Тесты | pytest |
 | Качество кода | mypy (strict), ruff |
 | Сборка | setuptools, pyproject.toml, console script |

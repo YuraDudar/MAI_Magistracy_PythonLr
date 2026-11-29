@@ -78,6 +78,8 @@ class JobExecutor:
             self._terminal(entry.job, "cancelled", "cancelled")
         except TimeoutError:
             self._terminal(entry.job, "timed_out", "timeout")
+        except ConnectionError:
+            self._terminal(entry.job, "failed", "adapter_unavailable")
         except AnalysisFailure as exc:
             self._terminal(entry.job, "timed_out" if exc.code == "timeout" else "failed", exc.code)
         except Exception:
@@ -101,6 +103,11 @@ class JobExecutor:
 
     async def join(self) -> None:
         await self._idle.wait()
+
+    async def cancel_and_wait(self, job_id: str) -> None:
+        self.cancel(job_id)
+        if (task := self._active.get(job_id)) is not None:
+            await asyncio.shield(asyncio.gather(task, return_exceptions=True))
 
     async def close(self) -> None:
         self._closed = True

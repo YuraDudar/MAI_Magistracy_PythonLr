@@ -1,0 +1,4 @@
+concurrency_limit = 3
+queue_limit = 20
+timeout_seconds = 15.0
+batch_size = 6

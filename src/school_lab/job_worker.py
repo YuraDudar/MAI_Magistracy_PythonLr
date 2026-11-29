@@ -2,6 +2,7 @@
 
 import asyncio
 import sys
+from contextlib import suppress
 
 from pydantic import ValidationError
 
@@ -21,9 +22,11 @@ def analyze(request: AnalysisInput) -> AnalysisReport:
     analyzer = build_registry(request.context.config).create(request.analyzer_id)
     if analyzer.analyzer_version != request.analyzer_version:
         raise AnalysisFailure("version_mismatch", "Версия анализатора изменилась")
-    report = validate_report(
-        analyzer.analyze(request.submission, request.context), request.submission, request.context
-    )
+    return checked_report(request, analyzer.analyze(request.submission, request.context))
+
+
+def checked_report(request: AnalysisInput, result: object) -> AnalysisReport:
+    report = validate_report(result, request.submission, request.context)
     if (report.analyzer_id, report.analyzer_version) != (request.analyzer_id, request.analyzer_version):
         raise AnalysisFailure("invalid_report", "Отчёт другого анализатора")
     return report
@@ -45,15 +48,17 @@ async def run_process(request: AnalysisInput) -> AnalysisReport:
         process = await asyncio.shield(spawn)
     except asyncio.CancelledError:
         process = await spawn
-        if process.returncode is None:
+        with suppress(ProcessLookupError):
             process.kill()
         await process.communicate()
         raise
+    except OSError as exc:
+        raise AnalysisFailure("adapter_unavailable", "Не удалось запустить процесс анализатора") from exc
     exchange = asyncio.create_task(process.communicate(request.model_dump_json().encode()))
     try:
         output, _ = await asyncio.shield(exchange)
     except asyncio.CancelledError:
-        if process.returncode is None:
+        with suppress(ProcessLookupError):
             process.kill()
         await exchange
         raise
