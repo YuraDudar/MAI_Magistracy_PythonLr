@@ -7,7 +7,7 @@ name = "school-lab"
 version = "0.3.0"
 description = "Приём учебных сдач, расширяемые анализаторы и анализ сходства"
 requires-python = ">=3.12"
-dependencies = ["pydantic>=2.7,<3", "scikit-learn>=1.5", "fastapi>=0.115,<1", "uvicorn>=0.30,<1"]
+dependencies = ["pydantic>=2.7,<3", "scikit-learn>=1.5", "fastapi>=0.115,<1", "uvicorn>=0.30,<1", "httpx>=0.27,<0.29"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "mypy>=1.10", "ruff>=0.5", "httpx>=0.27,<0.29"]

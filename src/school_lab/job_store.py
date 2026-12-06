@@ -1,5 +1,6 @@
 """Транзакции SQLite для сдач, попыток и проверенных отчётов."""
 
+import json
 import sqlite3
 from collections.abc import Callable, Iterator
 from contextlib import closing, contextmanager
@@ -22,6 +23,13 @@ CREATE TABLE IF NOT EXISTS jobs (
     status TEXT GENERATED ALWAYS AS (json_extract(payload, '$.status')) STORED,
     UNIQUE(owner, request_key),
     CHECK ((status = 'succeeded') = (report_id IS NOT NULL))
+);
+CREATE TABLE IF NOT EXISTS calls (
+    job_id TEXT REFERENCES jobs(id), number INTEGER, run TEXT NOT NULL, PRIMARY KEY(job_id, number)
+);
+CREATE INDEX IF NOT EXISTS calls_run ON calls(run);
+CREATE TABLE IF NOT EXISTS events (
+    job_id TEXT REFERENCES jobs(id), number INTEGER, payload TEXT NOT NULL, PRIMARY KEY(job_id, number)
 );
 CREATE INDEX IF NOT EXISTS jobs_fingerprint ON jobs(fingerprint, status);
 CREATE INDEX IF NOT EXISTS jobs_submission ON jobs(submission_id);
@@ -93,6 +101,8 @@ class JobStore:
                 return AnalysisJob.model_validate_json(old[1]), False
             cached = db.execute(
                 "SELECT report_id, payload FROM jobs WHERE fingerprint=? AND status='succeeded' "
+                "AND NOT EXISTS (SELECT 1 FROM reports WHERE reports.id=jobs.report_id "
+                "AND json_extract(reports.payload,'$.analyzer_id')='manual-review') "
                 "ORDER BY rowid LIMIT 1",
                 (fingerprint,),
             ).fetchone()
@@ -126,16 +136,48 @@ class JobStore:
             )
             return job, not job.cache_hit
 
+    def charge(self, job: AnalysisJob, number: int, budget: int) -> None:
+        with self.connection(write=True) as db:
+            used = db.execute("SELECT COUNT(*) FROM calls WHERE run=?", (job.mlflow_run,)).fetchone()[0]
+            if used >= budget:
+                raise AnalysisFailure("budget_exhausted", "Бюджет запуска исчерпан")
+            db.execute("INSERT INTO calls VALUES (?,?,?)", (job.job_id, number, job.mlflow_run))
+
+    def event(self, job_id: str, number: int, event: dict[str, object]) -> None:
+        with self.connection(write=True) as db:
+            db.execute("INSERT INTO events VALUES (?,?,?)", (job_id, number, json.dumps(event)))
+
+    def summary(self) -> dict[str, object]:
+        with self.connection() as db:
+            statuses = dict(db.execute("SELECT status, COUNT(*) FROM jobs GROUP BY status"))
+            calls, retries = db.execute(
+                "SELECT COUNT(*), COUNT(*) FILTER (WHERE number>1) FROM calls"
+            ).fetchone()
+            ms = db.execute("SELECT SUM(json_extract(payload,'$.duration_ms')) FROM events").fetchone()[0]
+            return {"jobs": statuses, "calls": calls, "retries": retries, "processing_ms": ms or 0}
+
     def save(self, job: AnalysisJob, report: AnalysisReport | None) -> None:
         if job.status == "pending":
             return
         with self.connection(write=True) as db:
             if report is not None:
+                existing = db.execute(
+                    "SELECT reports.payload FROM jobs JOIN reports ON report_id=reports.id WHERE jobs.id=?",
+                    (job.job_id,),
+                ).fetchone()
+                if existing and AnalysisReport.model_validate_json(existing[0]) == report:
+                    return
+                manual = (
+                    report.analyzer_id == "manual-review"
+                    and report.review_required
+                    and all(f.kind == "processing_error" for f in report.findings)
+                    and bool(report.findings)
+                )
                 expected = (
                     job.submission_id,
                     job.submission_hash,
-                    job.analyzer_id,
-                    job.analyzer_version,
+                    "manual-review" if manual else job.analyzer_id,
+                    "1.0" if manual else job.analyzer_version,
                     job.config_hash,
                 )
                 if expected != (

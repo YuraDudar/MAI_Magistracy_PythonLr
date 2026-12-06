@@ -163,20 +163,30 @@ class FeedbackAnalyzer:
 
     def analyze(self, submission: Submission, context: AnalysisContext) -> AnalysisReport:
         feedback = self.generator.generate(submission, context)
-        findings = tuple(
-            Finding(
-                kind="rubric_feedback",
-                score=None,
-                evidence=c.evidence,
-                explanation=f"{c.requirement_id} [{c.status}]: {c.explanation}",
-            )
-            for c in feedback.criteria
+        return feedback_report(submission, context, self.analyzer_id, self.analyzer_version, feedback)
+
+
+def feedback_report(
+    submission: Submission,
+    context: AnalysisContext,
+    analyzer_id: str,
+    analyzer_version: str,
+    feedback: ModelFeedback,
+) -> AnalysisReport:
+    findings = tuple(
+        Finding(
+            kind="rubric_feedback",
+            score=None,
+            evidence=c.evidence,
+            explanation=f"{c.requirement_id} [{c.status}]: {c.explanation}",
         )
-        return make_report(
-            submission,
-            context,
-            analyzer_id=self.analyzer_id,
-            analyzer_version=self.analyzer_version,
-            findings=findings,
-            review_required=feedback.review_required,
-        )
+        for c in feedback.criteria
+    )
+    return make_report(
+        submission,
+        context,
+        analyzer_id=analyzer_id,
+        analyzer_version=analyzer_version,
+        findings=findings,
+        review_required=feedback.review_required,
+    )

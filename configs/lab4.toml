@@ -1,0 +1,16 @@
+[limits]
+concurrency_limit = 3
+queue_limit = 20
+timeout_seconds = 30.0
+batch_size = 6
+
+[retry]
+max_attempts = 3
+call_timeout = 5.0
+backoff_seconds = 0.05
+max_chars = 50000
+call_budget = 1000
+
+[provider]
+url = ""
+artifact_version = "1.0"

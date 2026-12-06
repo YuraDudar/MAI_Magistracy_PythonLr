@@ -1,5 +1,6 @@
 """HTTP-интерфейс локального сервиса анализа."""
 
+import os
 import tomllib
 from collections.abc import AsyncIterator, Awaitable, Callable, Iterator, Mapping
 from contextlib import asynccontextmanager, contextmanager, nullcontext
@@ -23,6 +24,8 @@ from school_lab.job_worker import checked_report, run_process
 from school_lab.jobs import AnalysisInput, AnalysisJob, Limits
 from school_lab.models import AnalysisReport, Assignment, DomainModel, NonEmptyStr, Submission
 from school_lab.parsing import load_assignments
+from school_lab.provider import remote_analysis
+from school_lab.reliability import RetryPolicy, reliable_analysis
 
 Adapter = Callable[[AnalysisInput], Awaitable[AnalysisReport]]
 
@@ -39,7 +42,7 @@ class Principal(DomainModel):
 
 
 class StartAnalysis(DomainModel):
-    analyzer_id: Literal["requirements", "model-stub"] = "model-stub"
+    analyzer_id: Literal["requirements", "model-stub", "model-http"] = "model-stub"
 
 
 @contextmanager
@@ -79,6 +82,9 @@ def build_api(
     limits: Limits,
     adapter: Adapter = run_process,
     run_id: str | None = None,
+    policy: RetryPolicy | None = None,
+    provider_url: str = "",
+    artifact_version: str = "1.0",
 ) -> FastAPI:
     registry = build_registry(config)
     bearer = HTTPBearer(auto_error=False)
@@ -151,18 +157,28 @@ def build_api(
         if not idempotency_key.strip():
             raise HTTPException(422, "Требуется ключ запроса")
         context = AnalysisContext(assignment=assignments[submission.assignment_id], config=config)
-        analyzer = registry.create(body.analyzer_id)
+        version = artifact_version
+        selected = adapter
+        if body.analyzer_id == "model-http":
+            if not provider_url or policy is None:
+                raise HTTPException(422, "Провайдер не настроен")
+            selected = partial(remote_analysis, provider_url)
+        else:
+            version = registry.create(body.analyzer_id).analyzer_version
         request = AnalysisInput(
             submission=submission,
             context=context,
             analyzer_id=body.analyzer_id,
-            analyzer_version=analyzer.analyzer_version,
+            analyzer_version=version,
         )
         job, schedule = store.reserve(
             request, f"{who.role}/{who.subject}", idempotency_key, run_uri, executor.check_capacity
         )
         if schedule:
-            executor.submit(job, partial(checked, request))
+            if policy is None:
+                executor.submit(job, partial(checked, request))
+            else:
+                executor.submit(job, partial(reliable_analysis, job, request, selected, store, policy))
         return job
 
     @app.get("/jobs/{job_id}")
@@ -205,4 +221,25 @@ def create_app() -> FastAPI:
         config,
         tokens,
         limits,
+    )
+
+
+def create_release() -> FastAPI:
+    """Собирает автономный релиз из TOML и локального каталога состояния."""
+    state = Path(os.environ.get("SCHOOL_STATE", "out/lab4"))
+    with Path(os.environ.get("SCHOOL_CONFIG", "configs/lab4.toml")).open("rb") as handle:
+        raw = tomllib.load(handle)
+    tokens = TypeAdapter(dict[str, Principal]).validate_json((state / "access.json").read_bytes())
+    config = load_config(Path("configs/ml.toml"))
+    if not isinstance(config, MLConfig):
+        raise ValueError("Требуется ML")
+    return build_api(
+        state / "jobs.sqlite",
+        {a.assignment_id: a for a in load_assignments(Path("data/assignments.json"))},
+        config,
+        tokens,
+        Limits.model_validate(raw["limits"]),
+        policy=RetryPolicy.model_validate(raw["retry"]),
+        provider_url=raw["provider"]["url"],
+        artifact_version=raw["provider"]["artifact_version"],
     )
