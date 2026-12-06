@@ -86,6 +86,21 @@ def test_http_restart_and_permissions(demo: Demo) -> None:
             assert done["status"] == "succeeded" and done["mlflow_run"] == "runs:/test-run"
             report = (await client.get(path + "/reports", headers=teacher)).json()[0]
             assert report["report_id"] == done["report_id"]
+            route = "/reports/" + report["report_id"]
+            decisions = route + "/decisions"
+            assert (await client.get(decisions, headers=teacher)).json() == []
+            choice = {"outcome": "policy_violation", "rationale": " "}
+            assert (await client.post(decisions, headers=teacher, json=choice)).status_code == 422
+            choice.update(rationale="Внутренняя запись", feedback="Уточните решение")
+            for headers in (student, demo.user("other"), demo.user("outsider")):
+                assert (await client.post(decisions, headers=headers, json=choice)).status_code == 404
+                assert (await client.get(decisions, headers=headers)).status_code == 404
+            assert (await client.get(route + "/feedback", headers=demo.user("other"))).status_code == 404
+            for outcome in ("needs_clarification", "no_issue"):
+                choice["outcome"] = outcome
+                saved = await client.post(decisions, headers=teacher, json=choice)
+                assert saved.status_code == 201 and saved.json()["teacher_id"] == "teacher"
+            assert (await client.get(route + "/feedback", headers=student)).json() == ["Уточните решение"] * 2
             for subject in ("other", "outsider"):
                 headers = demo.user(subject)
                 assert (await client.get(job_url, headers=headers)).status_code == 404
@@ -98,6 +113,10 @@ def test_http_restart_and_permissions(demo: Demo) -> None:
             wrong = await client.post(path + "/analysis", headers=key, json={"analyzer_id": "requirements"})
             assert wrong.status_code == 409
         async with demo.open() as client:
+            assert [d["outcome"] for d in (await client.get(decisions, headers=teacher)).json()] == [
+                "needs_clarification",
+                "no_issue",
+            ]
             assert (await client.get(job_url, headers=student)).json() == done
             assert (await client.get(path + "/jobs", headers=teacher)).json() == [done]
             assert (await client.get(path + "/reports", headers=student)).json() == [report]

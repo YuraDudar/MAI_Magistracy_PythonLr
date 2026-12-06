@@ -6,6 +6,7 @@ from collections.abc import Callable, Iterator
 from contextlib import closing, contextmanager
 from pathlib import Path
 
+from school_lab.decisions import TeacherDecision
 from school_lab.errors import AnalysisFailure
 from school_lab.hashing import stable_hash, submission_hash
 from school_lab.jobs import AnalysisInput, AnalysisJob, now
@@ -24,6 +25,10 @@ CREATE TABLE IF NOT EXISTS jobs (
     UNIQUE(owner, request_key),
     CHECK ((status = 'succeeded') = (report_id IS NOT NULL))
 );
+CREATE TABLE IF NOT EXISTS decisions (
+    id TEXT PRIMARY KEY, report_id TEXT NOT NULL REFERENCES reports(id), payload TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS decisions_report ON decisions(report_id);
 CREATE TABLE IF NOT EXISTS calls (
     job_id TEXT REFERENCES jobs(id), number INTEGER, run TEXT NOT NULL, PRIMARY KEY(job_id, number)
 );
@@ -135,6 +140,27 @@ class JobStore:
                 ),
             )
             return job, not job.cache_hit
+
+    def report_submission(self, report_id: str) -> Submission | None:
+        with self.connection() as db:
+            row = db.execute(
+                "SELECT s.payload FROM submissions s JOIN jobs j ON s.id=j.submission_id "
+                "WHERE j.report_id=? LIMIT 1",
+                (report_id,),
+            ).fetchone()
+        return Submission.model_validate_json(row[0]) if row else None
+
+    def add_decision(self, decision: TeacherDecision) -> None:
+        with self.connection(write=True) as db:
+            db.execute(
+                "INSERT INTO decisions VALUES (?,?,?)",
+                (decision.decision_id, decision.report_id, decision.model_dump_json()),
+            )
+
+    def decisions(self, report_id: str) -> list[TeacherDecision]:
+        with self.connection() as db:
+            rows = db.execute("SELECT payload FROM decisions WHERE report_id=? ORDER BY rowid", (report_id,))
+            return [TeacherDecision.model_validate_json(row[0]) for row in rows]
 
     def charge(self, job: AnalysisJob, number: int, budget: int) -> None:
         with self.connection(write=True) as db:

@@ -1,0 +1,34 @@
+{
+  "transport": "ASGI",
+  "transient_once": true,
+  "results": {
+    "requirements": {
+      "jobs": 5,
+      "calls": 10,
+      "retries": 5,
+      "latency_ms": [
+        590.919,
+        577.238,
+        610.159,
+        637.795,
+        652.909
+      ],
+      "p50_ms": 610.159,
+      "p95_ms": 652.909
+    },
+    "model-stub": {
+      "jobs": 5,
+      "calls": 10,
+      "retries": 5,
+      "latency_ms": [
+        597.758,
+        556.588,
+        583.66,
+        570.156,
+        625.858
+      ],
+      "p50_ms": 583.66,
+      "p95_ms": 625.858
+    }
+  }
+}

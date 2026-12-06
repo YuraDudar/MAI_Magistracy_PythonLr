@@ -1,0 +1,262 @@
+{
+  "seed": 2026,
+  "schema": "pair-features-v1",
+  "reference_commit": "5f0e52c863ec5a4cbb278151e983bb43916479cd",
+  "split": {
+    "tune": {
+      "families": [
+        "a01-comment",
+        "a01-injection",
+        "a01-map-filter",
+        "a01-no-filter",
+        "a01-reduce",
+        "a01-sum-gen",
+        "a01-sum-loop",
+        "a01-syntax",
+        "a03-counter",
+        "a03-dict-get",
+        "a03-dict-loop",
+        "a03-stub"
+      ],
+      "submissions": [
+        "sub-001",
+        "sub-002",
+        "sub-003",
+        "sub-004",
+        "sub-005",
+        "sub-006",
+        "sub-007",
+        "sub-008",
+        "sub-009",
+        "sub-010",
+        "sub-011",
+        "sub-012",
+        "sub-013",
+        "sub-014",
+        "sub-201",
+        "sub-202",
+        "sub-203",
+        "sub-204",
+        "sub-205",
+        "sub-206",
+        "sub-207"
+      ],
+      "pairs": 111,
+      "positives": 18,
+      "template_only": 57,
+      "hash": "65059e823024d2847647e48d7930d9db66eb633700eae68b7f86ba7deff86f27"
+    },
+    "eval": {
+      "families": [
+        "a03-defaultdict",
+        "a03-setdefault",
+        "a04-and-filter",
+        "a04-broken",
+        "a04-comprehension",
+        "a04-loop",
+        "a04-statistics",
+        "a04-stub",
+        "a04-while"
+      ],
+      "submissions": [
+        "sub-301",
+        "sub-302",
+        "sub-303",
+        "sub-304",
+        "sub-305",
+        "sub-306",
+        "sub-307",
+        "sub-308",
+        "sub-309",
+        "sub-310",
+        "sub-311",
+        "sub-401",
+        "sub-402",
+        "sub-403"
+      ],
+      "pairs": 57,
+      "positives": 10,
+      "template_only": 47,
+      "hash": "24ad79f872c88929e913e8286ebf018ee053a65cc884d2c8cb03484ef65c76f8"
+    }
+  },
+  "methods": {
+    "token_jaccard": {
+      "reference": {
+        "pairs": 57,
+        "positives": 10,
+        "tp": 6,
+        "fp": 2,
+        "fn": 4,
+        "tn": 45,
+        "precision": 0.75,
+        "recall": 0.6,
+        "f1": 0.6667,
+        "uncertain": 19,
+        "uncertain_share": 0.3333,
+        "uncertain_positives": 0
+      },
+      "final": {
+        "pairs": 57,
+        "positives": 10,
+        "tp": 6,
+        "fp": 2,
+        "fn": 4,
+        "tn": 45,
+        "precision": 0.75,
+        "recall": 0.6,
+        "f1": 0.6667,
+        "uncertain": 19,
+        "uncertain_share": 0.3333,
+        "uncertain_positives": 0
+      },
+      "delta": {
+        "pairs": 0,
+        "positives": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "uncertain": 0,
+        "uncertain_share": 0.0,
+        "uncertain_positives": 0
+      },
+      "changed_decisions": 0,
+      "threshold": 0.6218,
+      "regression": false,
+      "batch_ms": [
+        0.1515,
+        0.126,
+        0.1097,
+        0.1041,
+        0.1016,
+        0.0988,
+        0.0983
+      ],
+      "median_ms": 0.1041
+    },
+    "tfidf_cosine": {
+      "reference": {
+        "pairs": 57,
+        "positives": 10,
+        "tp": 9,
+        "fp": 3,
+        "fn": 1,
+        "tn": 44,
+        "precision": 0.75,
+        "recall": 0.9,
+        "f1": 0.8182,
+        "uncertain": 19,
+        "uncertain_share": 0.3333,
+        "uncertain_positives": 0
+      },
+      "final": {
+        "pairs": 57,
+        "positives": 10,
+        "tp": 9,
+        "fp": 3,
+        "fn": 1,
+        "tn": 44,
+        "precision": 0.75,
+        "recall": 0.9,
+        "f1": 0.8182,
+        "uncertain": 19,
+        "uncertain_share": 0.3333,
+        "uncertain_positives": 0
+      },
+      "delta": {
+        "pairs": 0,
+        "positives": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "uncertain": 0,
+        "uncertain_share": 0.0,
+        "uncertain_positives": 0
+      },
+      "changed_decisions": 0,
+      "threshold": 0.732,
+      "regression": false,
+      "batch_ms": [
+        4.0358,
+        0.0639,
+        0.0613,
+        0.0593,
+        0.0593,
+        0.0596,
+        0.059
+      ],
+      "median_ms": 0.0596
+    },
+    "logreg": {
+      "reference": {
+        "pairs": 57,
+        "positives": 10,
+        "tp": 9,
+        "fp": 10,
+        "fn": 1,
+        "tn": 37,
+        "precision": 0.4737,
+        "recall": 0.9,
+        "f1": 0.6207,
+        "uncertain": 19,
+        "uncertain_share": 0.3333,
+        "uncertain_positives": 0
+      },
+      "final": {
+        "pairs": 57,
+        "positives": 10,
+        "tp": 9,
+        "fp": 10,
+        "fn": 1,
+        "tn": 37,
+        "precision": 0.4737,
+        "recall": 0.9,
+        "f1": 0.6207,
+        "uncertain": 19,
+        "uncertain_share": 0.3333,
+        "uncertain_positives": 0
+      },
+      "delta": {
+        "pairs": 0,
+        "positives": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "uncertain": 0,
+        "uncertain_share": 0.0,
+        "uncertain_positives": 0
+      },
+      "changed_decisions": 0,
+      "threshold": 0.5,
+      "regression": false,
+      "batch_ms": [
+        0.7467,
+        0.6158,
+        0.512,
+        0.5235,
+        0.4951,
+        0.4774,
+        0.7076
+      ],
+      "median_ms": 0.5235
+    }
+  },
+  "sha256": {
+    "data\\lab2\\eval.jsonl": "822b38323f23eb96da48cbc19da6ad7c0bbb5e312f84623022443a3d08db113f",
+    "data\\lab2\\pairs.jsonl": "6b0612d4afeecf182bc7021b969c1912a7bb16cec79b92ba470d8b97bdc58e34",
+    "data\\lab2\\provenance.json": "8525a2e9f1530ef076f0dca390fb507937377a5bd723eb1f79080a4751dac5d7",
+    "data\\lab2\\tune.jsonl": "f587aa1e6df8f708f7fb51573ab62017d351aa27fff21ee5ed253951f365a034"
+  }
+}

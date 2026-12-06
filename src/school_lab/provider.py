@@ -43,6 +43,8 @@ async def remote_analysis(url: str, request: AnalysisInput) -> AnalysisReport:
     if reply.feature_schema_version != config.feature_schema_version:
         raise AnalysisFailure("unsupported_schema_version", "Несовместимая схема признаков")
     feedback = parse_feedback(reply.feedback, request.context.assignment)
+    if any(c.status != "insufficient_evidence" and not c.evidence for c in feedback.criteria):
+        raise AnalysisFailure("invalid_model_output", "Для вывода по критерию требуется ссылка на строку")
     return feedback_report(
         request.submission, request.context, request.analyzer_id, request.analyzer_version, feedback
     )

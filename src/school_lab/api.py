@@ -17,6 +17,7 @@ from pydantic import TypeAdapter
 from school_lab.app import build_registry
 from school_lab.config import MLConfig, load_config
 from school_lab.contracts import AnalysisContext
+from school_lab.decisions import DecisionInput, TeacherDecision
 from school_lab.errors import AnalysisFailure
 from school_lab.executor import JobExecutor
 from school_lab.job_store import JobStore
@@ -46,22 +47,26 @@ class StartAnalysis(DomainModel):
 
 
 @contextmanager
-def tracking_run(path: Path, limits: Limits, config: MLConfig) -> Iterator[str]:
+def tracking_run(
+    path: Path, limits: Limits, config: MLConfig, policy: RetryPolicy | None = None
+) -> Iterator[str]:
     """Регистрирует запуск сервиса в локальном MLflow."""
     from mlflow.tracking import MlflowClient
 
     client = MlflowClient(tracking_uri=f"sqlite:///{(path.parent / 'mlflow.db').resolve().as_posix()}")
-    experiment = client.get_experiment_by_name("lab3-service")
+    name = "lab4-service" if policy else "lab3-service"
+    experiment = client.get_experiment_by_name(name)
     experiment_id = (
         experiment.experiment_id
         if experiment
-        else client.create_experiment(
-            "lab3-service", artifact_location=(path.parent / "artifacts").resolve().as_uri()
-        )
+        else client.create_experiment(name, artifact_location=(path.parent / "artifacts").resolve().as_uri())
     )
     run_id = client.create_run(experiment_id).info.run_id
     try:
-        for key, value in (limits.model_dump() | config.model_dump()).items():
+        parameters = limits.model_dump() | config.model_dump()
+        if policy:
+            parameters.update(policy.model_dump())
+        for key, value in parameters.items():
             client.log_param(run_id, key, value)
         registry = build_registry(config)
         for name in ("requirements", "model-stub"):
@@ -95,7 +100,7 @@ def build_api(
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         nonlocal run_uri, executor
-        tracking = nullcontext(f"runs:/{run_id}") if run_id else tracking_run(path, limits, config)
+        tracking = nullcontext(f"runs:/{run_id}") if run_id else tracking_run(path, limits, config, policy)
         with store.single_runner(), tracking as run_uri:
             executor = JobExecutor(limits, store.save)
             store.recover()
@@ -203,6 +208,32 @@ def build_api(
         visible(submission_id, who)
         return store.reports(submission_id)
 
+    def report_access(report_id: str, who: Principal, teacher: bool = False) -> None:
+        item = store.report_submission(report_id)
+        if item is None or not who.permits(item) or (teacher and who.role != "teacher"):
+            raise HTTPException(404, "Объект не найден")
+
+    @app.post("/reports/{report_id}/decisions", status_code=201)
+    async def decide(
+        report_id: str, body: DecisionInput, who: Annotated[Principal, Depends(principal)]
+    ) -> TeacherDecision:
+        report_access(report_id, who, teacher=True)
+        decision = TeacherDecision(**body.model_dump(), report_id=report_id, teacher_id=who.subject)
+        store.add_decision(decision)
+        return decision
+
+    @app.get("/reports/{report_id}/decisions")
+    async def decision_history(
+        report_id: str, who: Annotated[Principal, Depends(principal)]
+    ) -> list[TeacherDecision]:
+        report_access(report_id, who, teacher=True)
+        return store.decisions(report_id)
+
+    @app.get("/reports/{report_id}/feedback")
+    async def feedback(report_id: str, who: Annotated[Principal, Depends(principal)]) -> list[str]:
+        report_access(report_id, who)
+        return [d.feedback for d in store.decisions(report_id) if d.feedback]
+
     return app
 
 
@@ -224,7 +255,7 @@ def create_app() -> FastAPI:
     )
 
 
-def create_release() -> FastAPI:
+def create_release(*, adapter: Adapter = run_process) -> FastAPI:
     """Собирает автономный релиз из TOML и локального каталога состояния."""
     state = Path(os.environ.get("SCHOOL_STATE", "out/lab4"))
     with Path(os.environ.get("SCHOOL_CONFIG", "configs/lab4.toml")).open("rb") as handle:
@@ -239,6 +270,7 @@ def create_release() -> FastAPI:
         config,
         tokens,
         Limits.model_validate(raw["limits"]),
+        adapter=adapter,
         policy=RetryPolicy.model_validate(raw["retry"]),
         provider_url=raw["provider"]["url"],
         artifact_version=raw["provider"]["artifact_version"],

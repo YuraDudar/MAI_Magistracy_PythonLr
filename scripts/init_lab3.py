@@ -1,13 +1,16 @@
 """Готовит локальные тестовые токены для примера из README."""
 
+import argparse
 import json
 import secrets
 from pathlib import Path
 
 
 def main() -> None:
-    path = Path("out/lab3-access.json")
-    path.parent.mkdir(exist_ok=True)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path, default=Path("out/lab3-access.json"))
+    path = parser.parse_args().out
+    path.parent.mkdir(parents=True, exist_ok=True)
     identities = [
         {"role": "student", "subject": "student-001"},
         {"role": "teacher", "subject": "teacher-01", "assignments": ["assignment-01"]},
